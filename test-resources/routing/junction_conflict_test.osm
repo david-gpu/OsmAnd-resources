@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="junction_conflict_test">
+  <bounds minlat="51.9990" minlon="12.9990" maxlat="52.0510" maxlon="13.0010"/>
+  <node id="1" lat="52.0000000" lon="13.0000000" version="1" />
+  <node id="2" lat="52.0004000" lon="13.0000000" version="1" />
+  <node id="3" lat="51.9996000" lon="13.0000000" version="1" />
+  <node id="4" lat="52.0000000" lon="12.9996000" version="1" />
+  <node id="5" lat="52.0000000" lon="13.0004000" version="1" />
+  <way id="101" version="1">
+    <nd ref="2" />
+    <nd ref="1" />
+    <nd ref="3" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+  <way id="102" version="1">
+    <nd ref="4" />
+    <nd ref="1" />
+    <nd ref="5" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="4" />
+  </way>
+
+  <node id="10" lat="52.0100000" lon="13.0000000" version="1">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="11" lat="52.0104000" lon="13.0000000" version="1" />
+  <node id="12" lat="52.0096000" lon="13.0000000" version="1" />
+  <node id="13" lat="52.0100000" lon="12.9996000" version="1" />
+  <node id="14" lat="52.0100000" lon="13.0004000" version="1" />
+  <way id="104" version="1">
+    <nd ref="11" />
+    <nd ref="10" />
+    <nd ref="12" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+  <way id="105" version="1">
+    <nd ref="13" />
+    <nd ref="10" />
+    <nd ref="14" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="4" />
+  </way>
+
+  <node id="20" lat="52.0200000" lon="13.0000000" version="1" />
+  <node id="21" lat="52.0200000" lon="12.9996000" version="1" />
+  <node id="22" lat="52.0200000" lon="13.0004000" version="1" />
+  <node id="23" lat="52.0196000" lon="13.0000000" version="1" />
+  <way id="106" version="1">
+    <nd ref="21" />
+    <nd ref="20" />
+    <nd ref="22" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="4" />
+  </way>
+  <way id="107" version="1">
+    <nd ref="23" />
+    <nd ref="20" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+
+  <node id="30" lat="52.0300000" lon="13.0000000" version="1" />
+  <node id="31" lat="52.0304000" lon="13.0000000" version="1" />
+  <node id="32" lat="52.0296000" lon="13.0000000" version="1" />
+  <node id="33" lat="52.0300000" lon="12.9996000" version="1" />
+  <node id="34" lat="52.0300000" lon="13.0004000" version="1" />
+  <way id="108" version="1">
+    <nd ref="31" />
+    <nd ref="30" />
+    <nd ref="32" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+  <way id="109" version="1">
+    <nd ref="33" />
+    <nd ref="30" />
+    <nd ref="34" />
+    <tag k="highway" v="footway" />
+  </way>
+
+  <node id="40" lat="52.0400000" lon="13.0000000" version="1" />
+  <node id="41" lat="52.0400000" lon="12.9996000" version="1" />
+  <node id="42" lat="52.0400000" lon="13.0004000" version="1" />
+  <way id="110" version="1">
+    <nd ref="41" />
+    <nd ref="40" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+  <way id="111" version="1">
+    <nd ref="40" />
+    <nd ref="42" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+
+  <node id="50" lat="52.0500000" lon="12.9996000" version="1" />
+  <node id="51" lat="52.0500000" lon="12.9998000" version="1" />
+  <node id="52" lat="52.0500000" lon="13.0000000" version="1" />
+  <node id="53" lat="52.0500000" lon="13.0002000" version="1" />
+  <node id="54" lat="52.0500000" lon="13.0004000" version="1" />
+  <way id="112" version="1">
+    <nd ref="50" />
+    <nd ref="51" />
+    <nd ref="52" />
+    <nd ref="53" />
+    <nd ref="54" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+  </way>
+</osm>
