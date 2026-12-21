@@ -1255,165 +1255,139 @@
 		</point>
 	</routingProfile>
 
-	<routingProfile name="bicycle" baseProfile="bicycle" restrictionsAware="true" minSpeed="5" defaultSpeed="10" maxSpeed="33" sharpTurn="6" slightTurn="6" followSpeedLimitations="false" onewayAware="true" heuristicCoefficient="1.4">
-		<attribute name="penaltyForReverseDirection" value="60" /> <!-- bike: ~ 1 minute to turn back -->
+	<routingProfile name="bicycle" baseProfile="bicycle" restrictionsAware="true" minSpeed="5" defaultSpeed="15" maxSpeed="20" sharpTurn="10" slightTurn="6" followSpeedLimitations="false" onewayAware="true" heuristicCoefficient="1.4">
+	    <attribute name="penaltyForReverseDirection" value="60" /> <!-- bike: ~ 1 minute to turn back -->
 		<attribute name="conflictExemptHighways" value="footway,cycleway,path,pedestrian,steps,bridleway" />
 
-		<!-- Turn penalties for short_way=yes -->
-		<attribute name="shortWaySharpTurn" value = "0"/>
-		<attribute name="shortWaySlightTurn" value = "0"/>
-
-		<!-- <attribute name="relaxNodesIfStartDistSmallCoeff" value="2.5"/>  -->
-		<!-- New ROUTING API -->
-
-		<!--<parameter id="driving_style" name="Driving style" description="Safe, fast or balanced driving" type="numeric" values="0,1,2" valueDescriptions="Safety,Balance,Speed"/>-->
-		<!--<parameter id="relief_smoothness_factor" name="Relief smoothness factor" description="More plains or more hills" type="numeric" values="0,1,2" valueDescriptions="More plains,Balance,More hills"/>-->
-
-		<parameter id="short_way" name="Short way" description="Short way" type="boolean"/>
-		<parameter id="driving_style_prefer_unpaved" group="driving_style" name="Prefer unpaved roads" description="Prefer unpaved roads" type="boolean"/>
-		<parameter id="driving_style_safety" group="driving_style" name="Safety" description="" type="boolean"/>
-		<parameter id="driving_style_balance" group="driving_style" name="Balance" description="" type="boolean" default="true"/>
-		<parameter id="driving_style_speed" group="driving_style" name="Speed" description="" type="boolean"/>
-
 		<parameter id="relief_smoothness_factor_more_plains" group="relief_smoothness_factor" name="More plains" description="" type="boolean"/>
-		<parameter id="relief_smoothness_factor_plains" group="relief_smoothness_factor" name="Plains" description="" type="boolean" default="true"/>
+        <parameter id="relief_smoothness_factor_plains" group="relief_smoothness_factor" name="Plains" description="" type="boolean" default="true"/>
 		<parameter id="relief_smoothness_factor_hills" group="relief_smoothness_factor" name="Hills" description="" type="boolean"/>
-		<parameter id="avoid_unpaved" name="Avoid unpaved roads" description="Avoid unpaved roads" type="boolean"/>
-		<parameter id="avoid_ferries" name="Avoid ferries" description="Avoid ferries" type="boolean"/>
-		<parameter id="avoid_stairs" name="Avoid stairs" description="Avoid stairs" type="boolean"/>
-		<parameter id="avoid_borders" name="Avoid border crossing" description="Avoid crossing a border into another country" type="boolean"/>
-		<parameter id="avoid_footways" name="Avoid footways" description="Avoid footways" type="boolean"/>
-		<parameter id="allow_motorway" name="Allow motorways" description="Allow motorways" type="boolean"/>
-		<parameter id="avoid_tunnels" name="Avoid tunnels" description="Avoid tunnels" type="boolean"/>
-		<parameter id="avoid_fords" name="Avoid fords" description="Avoid fords" type="boolean"/>
-		<parameter id="allow_private" name="Allow private access" description="Allow access to private areas" type="boolean"/>
-		<parameter id="avoid_sett" name="Avoid sett" description="Streets and paths which are paved with sett are avoided quite strictly (they are already avoided in standard mode)." type="boolean" default="false"/>
-		<parameter id="avoid_cobblestone" name="Avoid cobblestone" description="Streets and paths which are paved with cobblestone are avoided quite strictly (they are already avoided in standard mode)." type="boolean" default="false"/>
+
+		<parameter id="avoid_stairs" name="Avoid stairs" description="Avoid stairs, whether or not they have bike ramps" type="boolean" default="true"/>
+
+		<parameter id="allow_private" name="Allow private access" description="Allow access to private areas" type="boolean" default="false"/>
+		<parameter id="allow_access_no" name="Allow access=no" description="Allow routing through ways tagged as access=no" type="boolean" default="true"/>
 		<parameter id="height_obstacles" name="Use elevation data" description="Use terrain elevation data provided by SRTM, ASTER and EU-DEM" type="boolean" default="false"/>
 		<parameter id="width" name="Width" description="Minimum bicycle width allowed on the route" type="numeric" values="0,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.5,2" valueDescriptions="-,0.6m,0.7m,0.8m,0.9m,1m,1.1m,1.2m,1.3m,1.5m,2m"/>
 		<parameter id="conflict_lane_time" name="Time per conflicting lane" description="Additional time in seconds per conflicting motor lane at a junction" type="numeric" values="0,10,20,30,40,60" valueDescriptions="0 s,10 s,20 s,30 s,40 s,60 s" default="30"/>
 		<parameter id="conflict_lane_change_time" name="Time per lane change" description="Additional time in seconds per lane change at a junction" type="numeric" values="0,10,20,30,40,60" valueDescriptions="0 s,10 s,20 s,30 s,40 s,60 s" default="20"/>
 
 		<way attribute="access">
+			<!-- Avoid ways that physically can't be accessed -->
 			<select value="-1" t="osmand_change" v="delete"/>
 			<select value="-1" t="highway" v="proposed"/>
 			<select value="-1" t="highway" v="construction"/>
 			<select value="-1" t="construction" v="yes"/>
 			<select value="-1" t="width">
-				<gt value1=":width" value2="$width" type="length"/>
+					<gt value1=":width" value2="$width" type="length"/>
 			</select>
 			<select value="-1" t="cycleway:width">
-				<gt value1=":width" value2="$cycleway:width" type="length"/>
+					<gt value1=":width" value2="$cycleway:width" type="length"/>
 			</select>
 
-			<if param="allow_motorway">
+			<!-- Avoid ways where access isn't allowed -->
+			<ifnot param="allow_access_no">
 				<select value="-1" t="access" v="no"/>
-				<select value="-1" t="access" v="private"/>
-				<select value="-1" t="motorroad" v="yes"/>
-				<select value="-1" t="bicycle" v="no"/>
-				<select value="-1" t="vehicle" v="no"/>
-				<select value="1" t="highway" v="motorway"/>
-				<select value="1" t="highway" v="motorway_link"/>
-				<select value="1" t="highway" v="trunk"/>
-				<select value="1" t="highway" v="trunk_link"/>
-			</if>
-
-			<if param="avoid_ferries">
-			    <select value="-1" t="route" v="ferry"/>
-			    <select value="-1" t="route" v="boat"/>
-			</if>
+			</ifnot>
 
 			<if param="avoid_stairs">
-			    <select value="-1" t="highway" v="steps"/>
+				<select value="-1" t="highway" v="steps"/>
 			</if>
-			<if param="avoid_fords">
-			    <select value="-1" t="ford" v="yes"/>
-			</if>
+
+			<!-- TBD: Some busways allow bicycles -->
+			<select value="-1" t="highway" v="busway"/>
+			<select value="-1" t="busway"/>
+			<select value="-1" t="bus" v="designated"/>
+
+			<!-- Avoid ways that are unsafe for cycling -->
+			<!-- * Too fast. TBD: Use <gt> tag -->
+			<!-- <select value="-1" t="maxspeed" v="60"/> --> <!-- Sometimes secondary roads are mistagged as 60Kph -->
+			<select value="-1" t="maxspeed" v="70"/>
+			<select value="-1" t="maxspeed" v="80"/>
+			<select value="-1" t="maxspeed" v="90"/>
+			<select value="-1" t="maxspeed" v="100"/>
+			<select value="-1" t="maxspeed" v="110"/>
+			<select value="-1" t="maxspeed" v="120"/>
+
+			<!-- * Too wide -->
+			<select value="-1" t="lanes"   v="6"/>
+			<select value="-1" t="lanes"   v="7"/>
+			<select value="-1" t="lanes"   v="8"/>
+			<select value="-1" t="lanes"   v="9"/>
+
+			<!-- * Expressways and arterial roads -->
+			<select value="-1" t="motorroad" v="yes"/>
 			<select value="-1" t="highway" v="motorway"/>
 			<select value="-1" t="highway" v="motorway_link"/>
-			<select value="-1" t="motorroad" v="yes"/>
-			<!-- lines above: These lines should be moved here
-			to make sure that motorways are excluded if they
-			are not explicitly allowed by the user.-->
-			<select value="-1" t="highway" v="elevator"/>
-			<select value="-1" t="bicycle" v="no"/>
-			<select value="1"  t="bicycle" v="yes"/>
-			<select value="1"  t="bicycle" v="permissive"/>
-			<select value="1"  t="bicycle" v="designated"/>
-			<select value="1"  t="cycleway:bicycle" v="designated"/>
-			<select value="1"  t="bicycle" v="destination"/>
-			<!-- <select value="1"  t="bicycle" v="official"/> Already done by an entity_convert when creating the map files -->
-			<!-- <select value="-1"  t="bicycle" v="use_sidepath"/> Already done by an entity_convert when creating the map files -->
-			<select value="1"  t="bicycle" v="dismount"/>
+			<select value="-1" t="highway" v="trunk"/>
+			<select value="-1" t="highway" v="trunk_link"/>
+			<select value="1" t="highway" v="primary_link"/> <!-- Allow primary and secondary roads because e.g. Bloor West is primary -->
+			<select value="1" t="highway" v="primary"/>
+			<select value="1" t="highway" v="secondary"/>
+			<select value="1" t="highway" v="secondary_link"/>
 
+			<!-- Avoid ways that are too technically demanding -->
 			<select value="-1" t="sac_scale" v="demanding_mountain_hiking"/>
 			<select value="-1" t="sac_scale" v="alpine_hiking"/>
 			<select value="-1" t="sac_scale" v="demanding_alpine_hiking"/>
 			<select value="-1" t="sac_scale" v="difficult_alpine_hiking"/>
+
+			<select value="-1" t="mtb:scale" v="2"/>
+			<select value="-1" t="mtb:scale" v="3"/>
+			<select value="-1" t="mtb:scale" v="4"/>
 			<select value="-1" t="mtb:scale" v="5"/>
 			<select value="-1" t="mtb:scale" v="6"/>
-			<if param="allow_private">
-				<select value="1" t="vehicle" v="private"/>
-			</if>
-			<select value="-1" t="vehicle" v="private"/>
-			<select value="-1" t="vehicle" v="agricultural"/>
-			<select value="-1" t="vehicle" v="forestry"/>
-			<select value="-1" t="vehicle" v="agricultural;forestry"/>
-			<select value="-1" t="vehicle" v="forestry;agricultural"/>
-			<select value="1"  t="vehicle" v="yes"/>
-			<select value="1"  t="vehicle" v="permissive"/>
-			<select value="1"  t="vehicle" v="designated"/>
-			<select value="1"  t="vehicle" v="destination"/>
-			
-			<select value="-1" t="access" v="no"/>
+
+			<select value="-1" t="mtb:scale:imba" v="2"/>
+			<select value="-1" t="mtb:scale:imba" v="3"/>
+			<select value="-1" t="mtb:scale:imba" v="4"/>
+			<select value="-1" t="mtb:scale:imba" v="5"/>
+			<select value="-1" t="mtb:scale:imba" v="6"/>
+
+			<select value="-1" t="smoothness" v="horrible"/>
+			<select value="-1" t="smoothness" v="very_horrible"/>
+			<select value="-1" t="smoothness" v="impassable"/>
+
+			<select value="-1" t="class:bicycle"  v="-3"/>
+
 			<if param="allow_private">
 				<select value="1" t="access" v="private"/>
+				<select value="1" t="vehicle" v="private"/>
 			</if>
+
 			<select value="-1" t="access" v="private"/>
-			<select value="1" t="access" v="agricultural"/>
-			<select value="1" t="access" v="forestry"/>
-			<select value="1" t="access" v="agricultural;forestry"/>
-			<select value="1" t="access" v="forestry;agricultural"/>
-			<select value="1"  t="access" v="yes"/>
-			<select value="1"  t="access" v="permissive"/>
-			
+			<select value="-1" t="vehicle" v="private"/>
+
+			<!-- Explicitly allow safe roads, sorted from safest to more questionable -->
+			<select value="1" t="route_bicycle"/>
+			<select value="1" t="highway" v="cycleway"/>
+			<select value="1" t="bicycle" v="yes"/>
+			<select value="1" t="bicycle" v="designated"/>
+			<select value="1" t="bicycle" v="permissive"/>
+			<select value="1" t="bicycle" v="destination"/>
+			<select value="1" t="bicycle" v="dismount"/>
+
 			<select value="-1" t="vehicle" v="no"/>
 
-			<select value="1" t="highway" v="cycleway"/>
-			<select value="1" t="route_bicycle"/>
-			<!--<select value="-1" t="crossing" v="no"/>--> <!-- See https://github.com/osmandapp/Osmand/issues/6678 -->
-
-
-			<if param="driving_style_safety">
-				<select value="-1" t="highway" v="trunk"/>
-				<select value="-1" t="highway" v="trunk_link"/>
-			</if>
-			<select value="1" t="highway" v="trunk"/>
-			<select value="1" t="highway" v="trunk_link"/>
-			<!-- a user indicated a trunk road in England that was a
-			a necessary link. So only in safety style trunk is excluded now. -->
-			<select value="1" t="highway" v="primary"/>
-			<select value="1" t="highway" v="primary_link"/>
-			<select value="1" t="highway" v="secondary"/>
-			<select value="1" t="highway" v="secondary_link"/>
-			<select value="1" t="highway" v="tertiary"/>
-			<select value="1" t="highway" v="tertiary_link"/>
-			<select value="1" t="highway" v="road"/>
-			<select value="1" t="highway" v="residential"/>
-			<select value="1" t="highway" v="unclassified"/>
-			<select value="1" t="highway" v="service"/>
-			<select value="1" t="highway" v="track"/>
 			<select value="1" t="highway" v="path"/>
+			<select value="1" t="leisure" v="track"/>
+			<select value="1" t="highway" v="track"/>
 			<select value="1" t="highway" v="footway"/>
-			<select value="1" t="highway" v="living_street"/>
-			<select value="1" t="highway" v="pedestrian"/>
 			<select value="1" t="highway" v="byway"/>
+			<select value="1" t="highway" v="pedestrian"/>
+			<select value="1" t="highway" v="bridleway"/>
+			<select value="1" t="highway" v="living_street"/>
+			<select value="1" t="highway" v="residential"/>
+			<select value="1" t="highway" v="service"/>
+			<select value="1" t="highway" v="driveway"/>
 			<select value="1" t="public_transport" v="platform"/>
 			<select value="1" t="man_made" v="pier"/>
-			<select value="1" t="highway" v="services"/>
-			<select value="1" t="highway" v="bridleway"/>
-			<select value="1" t="highway" v="steps"/>
 			<select value="1" t="route" v="ferry"/>
+			<select value="1" t="highway" v="unclassified"/>
+			<select value="1" t="highway" v="steps"/>
+			<select value="1" t="highway" v="tertiary"/>
+
+			<!-- Refuse any loose ends that we haven't addressed yet, just in case -->
 			<select value="-1"/>
 		</way>
 
@@ -1425,7 +1399,7 @@
 			<select value="0" t="oneway:bicycle" v="no"/>
 			<select value="1" t="oneway:bicycle" v="yes"/>
 			<select value="-1" t="oneway:bicycle" v="-1"/>
-			
+
 			<select value="1" t="oneway:vehicle" v="yes"/>
 			<select value="0" t="oneway:vehicle" v="no"/>
 			<select value="-1" t="oneway:vehicle" v="-1"/>
@@ -1437,126 +1411,55 @@
 			<select value="1" t="oneway" v="yes"/>
 			<select value="1" t="oneway" v="1"/>
 			<select value="-1" t="oneway" v="-1"/>
-            <!-- Following line because junction=circular is converted to roundabout, but is not necessarily oneway=yes -->
+			<!-- Following line because junction=circular is converted to roundabout, but is not necessarily oneway=yes -->
 			<select value="0" t="oneway" v="no"/>
 			<select value="1" t="roundabout" v="yes"/>
 			<select value="1" t="junction" v="roundabout"/>
 		</way>
 
 		<way attribute="speed" type="speed">
-			<select value="$maxspeed:bicycle" t="maxspeed:bicycle"/>
-			<select value="1.3" t="highway" v="steps"/>
-			<select value="10" t="route"   v="ferry"/>
+			<!-- Maximum speed in Km/h -->
+
+			<!-- The speed at which we can climb stairs depends primarily on whether there is a ramp or not -->
+			<select value="5" t="ramp:bicycle" v="yes"/>
+			<select value="5" t="ramp:bicycle" v="automatic"/>
+			<select value="5" t="ramp:stroller" v="yes"/>
+			<select value="5" t="ramp:wheelchair" v="yes"/>
+			<select value="5" t="highway" v="steps"/>
+
+			<!-- Special speeds for dismounting or going by ferry -->
 			<select value="6" t="bicycle" v="dismount"/>
-			<if param="driving_style_speed">
-				<select value="19" t="highway" v="motorway"/>
-				<select value="19" t="highway" v="motorway_link"/>
-				<select value="19" t="highway" v="trunk"/>
-				<select value="19" t="highway" v="trunk_link"/>
-				<select value="19" t="highway" v="primary"/>
-				<select value="19" t="highway" v="primary_link"/>
-				<select value="19" t="highway" v="secondary"/>
-				<select value="19" t="highway" v="secondary_link"/>
-				<select value="19" t="highway" v="tertiary"/>
-				<select value="19" t="highway" v="tertiary_link"/>
-				<select value="33" t="route_bicycle"/>
-				<!-- Line above: Command should be moved up here, to be applied more
-				often. If a residential way is marked route bicycle, this higher value will
-				now apply. The same for all the categories that follow. This makes
-				sense even in speed style, because if you stay away from main roads,
-				you avoid traffic lights (and thus save time). So main roads will be
-				avoided if there is an official cycle route nearby (should be fast). --> 
-				<!-- Line above: Is there a possibility to EXCLUDE this command if avoid unpaved is set? -->
-				<select value="19" t="highway" v="residential"/>
-				<select value="18" t="highway" v="unclassified"/>
-				<select value="33" t="highway" v="cycleway"/>
-				<select value="33" t="path_bicycle_designated"/>
-				<select value="28" t="bicycle" v="designated"/>
-				<select value="8.5" t="highway" v="track"/>
-				<select value="5" t="footway" v="sidewalk"/>
-				<!-- Line above: When the footway is specifically a sidewalk, downgrade, as
- 				sidewalks tend to not be designed to accomodate things going faster than walking speed -->
-				<select value="7" t="highway" v="footway"/>
-				<select value="6" t="highway" v="path"/>
-			</if>
-			<select value="6" t="highway" v="motorway"/>
-			<select value="6" t="highway" v="motorway_link"/>
-			<select value="7" t="highway" v="trunk"/>
-			<select value="7" t="highway" v="trunk_link"/>
+			<select value="10" t="route"   v="ferry"/>
 
-			<select value="20" t="cycleway" v="sidepath"/>
-			<select value="20" t="cycleway" v="lane"/>
-			
-			<!-- Line above: This tag is used for cycleways along main
-			roads. These need to be downgraded before the 31 kmh
-			for bicycle designated are set. -->
+			<!-- Slow speeds for poor surfaces -->
+			<select value="5" t="surface" v="mud"/>
+			<select value="5" t="surface" v="sand"/>
+			<select value="5" t="surface" v="woodchips"/>
+			<select value="10" t="surface" v="grass"/>
+			<!-- <select value="10" t="surface" v="gravel"/> -->
+			<select value="10" t="surface" v="dirt"/>
+			<select value="10" t="surface" v="earth"/>
+			<select value="10" t="surface" v="fine_gravel"/>
+			<select value="10" t="surface" v="compacted"/>
+			<select value="10" t="surface" v="metal"/>
+			<select value="10" t="surface" v="wood"/>
+			<select value="12" t="surface" v="sett"/>
 
-			<ifnot param="avoid_unpaved">
-				<select value="31" t="bicycle" v="designated"/>
-				<select value="31" t="cycleway:bicycle" v="designated"/>
-			</ifnot>
-			<select value="21" t="bicycle" v="designated"/>
-
-			<!-- Lines above: This fixed value for bicycle=designated will not be applied in 
-			"avoid unpaved" mode. Reason: The kmh value that we set here is fixed, it can not
-			be downgraded later. Generally, it makes sense to set a fixed value here for
-			bicycle=designated.  Otherwise there would be one major error: The combination of
-			designated AND asphalt (frequently found ) would get a much lower value than just
-			designated alone. -->
-
-			<if param="driving_style_safety">
-				<select value="7" t="highway" v="primary"/>
-				<select value="7" t="highway" v="primary_link"/>
-				<select value="9" t="highway" v="secondary"/>
-				<select value="9" t="highway" v="secondary_link"/>
-				<select value="14" t="highway" v="tertiary"/>
-				<select value="14" t="highway" v="tertiary_link"/>
-				<select value="18" t="highway" v="residential"/>
-				<select value="24" t="highway" v="cycleway"/>
-				<select value="33" t="route_bicycle"/>
-				<!-- The integration of "bicycle routes" offers great possibilities.
-				But still there are many examples where Osmand can even find
-				a better alternative. Now, three choices  help to combine the
-				strengths of the existing routing with bicycle routes:
-				First, if a path, track or footway is a cycle route, it gets a big upgrade.
-				Second, bicycle routes that lead over main roads are not upgraded. They
-				are normally not especially safe or attractive. Example: In Berlin, one
-				cycle route is on "Heerstrasse" which is not good for cycling at all. And
-				for some cycle routes in Berlin and Vienna there are better alternatives.
-				Third, there are even some unpaved bicycle routes. These get a downgrade
-				later. And if a bicycle route has no surface tag, there is a slight risk that
-				it is unpaved. Therefore, it will be downgraded a little bit. --> 
-				<select value="22" t="highway" v="track"/>
-				<select value="20" t="highway" v="path"/>
-				<select value="5" t="footway" v="sidewalk"/>
-				<!-- Line above: When the footway is specifically a sidewalk, downgrade, as
- 				sidewalks have a very high rate of fatalities for cyclists in North America -->
-				<select value="19" t="highway" v="footway"/>
-			</if>
-
-			<select value="10" t="highway" v="primary"/>
-			<select value="10" t="highway" v="primary_link"/>
-			<select value="13" t="highway" v="secondary"/>
-			<select value="13" t="highway" v="secondary_link"/>
-			<select value="18" t="highway" v="tertiary"/>
-			<select value="18" t="highway" v="tertiary_link"/>
-			<select value="35" t="route_bicycle"/>
-			<select value="23" t="highway" v="residential"/>
-			<select value="24" t="highway" v="cycleway"/>
-			<select value="23" t="highway" v="unclassified"/>
-			<select value="11" t="highway" v="service"/>
-			<select value="22" t="highway" v="track"/>
-			<select value="19" t="highway" v="path"/>
-			<select value="15" t="highway" v="footway"/>
-			<select value="19" t="highway" v="road"/>
-			<select value="24" t="highway" v="living_street"/>
+			<!-- Slow speeds for narrow ways or ways shared with pedestrians -->
+			<select value="6" t="cycleway" v="crossing"/>
+			<select value="6"  t="footway" v="sidewalk"/>
+			<select value="6"  t="footway" v="crossing"/>
+			<select value="6"  t="public_transport" v="platform"/>
+			<select value="10" t="service" v="parking_aisle"/>
+			<select value="10" t="highway" v="unclassified"/>
 			<select value="10" t="highway" v="pedestrian"/>
+			<select value="10" t="highway" v="living_street"/>
+			<select value="12" t="highway" v="footway"/>
+			<select value="12" t="man_made" v="pier"/>
+			<select value="15" t="highway" v="service"/>
 
-			<select value="10"  t="highway" v="byway"/>
-			<select value="2" t="public_transport" v="platform"/>
-			<select value="2" t="highway" v="services"/>
-			<select value="2" t="highway" v="bridleway"/>
-			<select value="14.5"/>
+			<!-- Default speed for a wide paved road or cycleway -->
+			<select value="20"/>
 		</way>
 
 		<way attribute="obstacle_srtm_alt_speed">
@@ -1626,456 +1529,286 @@
 		</way>
 
 		<way attribute="priority">
+			<!-- Priority is a factor that represents how desirable a road is, *ignoring* the speed at which you can travel.
+				 It encompasses safety (both perceived and real, both your own and others), noise, surface, etc. -->
 
-			<select value="0.1" t="bicycle" v="private"/>
-			<select value="0.2" t="bicycle" v="destination"/>
-			<select value="0.5" t="bicycle" v="use_sidepath"/>
-			<select value="0.1" t="steps_ramp" v="no"/> <!-- Internal tag -->
-			<select value="0.3" t="highway" v="steps"/>
+			<!-- Account for rarely found explict "bikeability" tags, as those are a very strong signal -->
+			<select value="0.1" t="class:bicycle"  v="-2"/> <!-- Note: Sidewalks should have higher priority than this -->
+			<select value="0.3" t="class:bicycle"  v="-1"/>
 
-	  		<!--	<select value="0.05" t="access" v="private"/>-->
-			<select value="0.3" t="indoor" v="yes"/>
-			<select value="0.1" t="barrier" v="debris"/>
+			<!-- Protected bike lanes are almost invariably next to busy roads -->
+			<select value="1.3" t="cycleway"       v="track"/>           <!-- Protected bike lane -->
+			<select value="1.3" t="cycleway:both"  v="track"/>
+			<select value="1.3" t="cycleway:left"  v="track"/>
+			<select value="1.3" t="cycleway:right" v="track"/>
+			<select value="1.3" t="cycleway"       v="opposite_track"/>  <!-- Protected contraflow lane -->
+			<select value="1.3" t="cycleway:both"  v="opposite_track"/>
+			<select value="1.3" t="cycleway:left"  v="opposite_track"/>
+			<select value="1.3" t="cycleway:right" v="opposite_track"/>
 
-			<if param="avoid_unpaved">
-				<!-- prefer osmand_highway_integrity_brouting in case of avoid_unpaved+avoid_footways -->
-				<ifnot param="avoid_footways">
-					<!-- surface-based value as half as osmand_highway_integrity_brouting -->
-					<select value="0.20" t="surface" v="fine_gravel"/> <!-- < 3 -->
-					<select value="0.20" t="surface" v="grass_paver"/> <!-- < 3 -->
-					<select value="0.15" t="surface" v="compacted"/> <!-- < 3 -->
-					<select value="0.13" t="surface" v="ice"/> <!-- 5 -->
-					<select value="0.13" t="surface" v="salt"/> <!-- 5 -->
-					<select value="0.13" t="surface" v="snow"/> <!-- 5 -->
-					<select value="0.11" t="surface" v="cobblestone"/> <!-- 3 -->
-					<select value="0.1" t="surface" v="pebblestone"/> <!-- 3 -->
-					<select value="0.09" t="surface" v="gravel"/> <!-- 4 -->
-					<select value="0.08" t="surface" v="stone"/> <!-- 4 -->
-					<select value="0.08" t="surface" v="rock"/> <!-- 4 -->
-					<select value="0.08" t="surface" v="rocky"/> <!-- 4 -->
-					<select value="0.07" t="surface" v="grass"/> <!-- 4 -->
-					<select value="0.06" t="surface" v="earth"/> <!-- 3 -->
-					<select value="0.06" t="surface" v="ground"/> <!-- 3 -->
-					<select value="0.06" t="surface" v="laterite"/> <!-- 3 -->
-					<select value="0.06" t="surface" v="clay"/> <!-- 3 -->
-					<select value="0.05" t="surface" v="unpaved"/> <!-- 4 -->
-					<select value="0.05" t="surface" v="mud"/> <!-- 6 -->
-					<select value="0.04" t="surface" v="sand"/> <!-- 5 -->
-					<select value="0.04" t="surface" v="dirt"/> <!-- 3 -->
-				</ifnot>
+			<!-- Downgrade fast or wide roads, even if they have bike lanes, because they are scary regardless -->
+			<select value="0.1" t="highway"        v="primary"/>
+			<select value="0.1" t="highway"        v="primary_link"/>
+			<select value="0.1" t="highway"        v="secondary"/>
+			<select value="0.1" t="highway"        v="secondary_link"/>
+			<select value="0.2" t="maxspeed"       v="60"/>
+			<select value="0.1" t="lanes"          v="6"/>
 
-				<select value="0.3" t="osmand_highway_integrity_brouting" v="3"/>
-				<select value="0.28" t="osmand_highway_integrity_brouting" v="4"/>
-				<select value="0.27" t="osmand_highway_integrity_brouting" v="5"/>
-				<select value="0.25" t="osmand_highway_integrity_brouting" v="6"/>
-				<select value="0.2" t="osmand_highway_integrity_brouting" v="7"/>
-				<select value="0.15" t="osmand_highway_integrity_brouting" v="8"/>
-				<select value="0.1" t="osmand_highway_integrity_brouting" v="9"/>
-				<select value="0.05" t="osmand_highway_integrity_brouting" v="10"/>
-				<select value="0.05" t="osmand_highway_integrity_brouting" v="11"/>
-				<select value="0.05" t="osmand_highway_integrity_brouting" v="12"/>
-				<select value="0.05" t="osmand_highway_integrity_brouting" v="13"/>
+			<!-- Downgrade very poor surfaces and technical ways, as they are exhausting and make the bike dirty.
+				 Streets with tram tracks are a risk for crashing, particularly in winter -->
+			<select value="0.5" t="surface"        v="mud"/>
+			<select value="0.5" t="sac_scale"      v="mountain_hiking"/>
+			<select value="0.5" t="mtb:scale"      v="1"/>
+			<select value="0.5" t="surface"        v="sand"/>
+			<select value="0.7" t="surface"        v="woodchips"/>
+			<select value="0.8" t="surface"        v="grass"/>
+			<select value="0.8" t="informal"       v="yes"/>
+			<select value="0.8" t="sac_scale"      v="hiking"/>
+			<select value="0.8" t="mtb:scale"      v="0"/>
+			<select value="0.8" t="embedded_rails:lanes"/>
+			<!--
+			<select value="0.8" t="surface"        v="gravel"/>
+			<select value="0.8" t="surface"        v="ground"/>
+			<select value="0.8" t="surface"        v="dirt"/>
+			<select value="0.9" t="surface"        v="compacted"/>
+			<select value="0.9" t="surface"        v="fine_gravel"/>
+			-->
 
-				<select value="0.1" t="mtb:scale" v="1"/>
-				<select value="0.1" t="mtb:scale" v="2"/>
-				<select value="0.1" t="class:bicycle:mtb" v="-1"/>
-				<select value="0.1" t="class:bicycle" v="-1"/>
-				<select value="0.05" t="class:bicycle" v="-2"/>
-				<select value="0.03" t="class:bicycle" v="-3"/>
-				<!--select value="0.6" t="surface" v="wood"/>-->
-			</if>
+			<!-- Dismounting is never fun -->
+			<select value="0.8" t="highway"        v="steps"/>
+			<select value="0.8" t="bicycle"        v="dismount"/>
 
-			<if param="driving_style_prefer_unpaved">
-				<select value="0.1" t="osmand_highway_integrity_brouting" v="0"/>
-				<select value="0.2" t="osmand_highway_integrity_brouting" v="1"/>
-				<select value="0.35" t="osmand_highway_integrity_brouting" v="2"/>
-				<select value="0.38" t="osmand_highway_integrity_brouting" v="3"/>
-				<select value="0.4" t="osmand_highway_integrity_brouting" v="4"/>
-			</if>
+			<!-- Traffic calming measures, lack of heavy vehicles, and slow speeds are all great signs -->
+			<select value="1.4" t="traffic_calming"/>
+			<select value="1.2" t="lane_markings"  v="no"/>
+			<select value="1.2" t="maxspeed"       v="20"/>
+			<select value="1.2" t="maxspeed"       v="30"/>
 
-			<if param="avoid_sett">
-				<select value="0.2" t="surface" v="sett"/>
-			</if>
-			<if param="avoid_cobblestone">
-				<select value="0.1" t="surface" v="cobblestone"/>
-				<select value="0.05" t="surface" v="unhewn_cobblestone"/>
-			</if>
-            <!-- Lines above: Even in the avoid_sett option, sett and cobblestone should not be downgraded to less than 20%.
-            The reason is that you can always dismount and push your bike. Or to put it the other way round:
-            If we downgrade sett to 1% (as it was before), then to avoid just 100 meters of sett, the routing would make a detour of 10 kilometers.
-            The 1% setting also led to long calculation times (especially if you started routing at a point entirely surrounded by cobblestone streets). -->
-			
-			<select value="1.0" t="bicycle" v="dismount"/>
-			<select value="1.0" t="cycleway" v="sidepath"/>
-			<!-- Following lines: I would suggest to change
-			the order, according to the following scheme:
-			
-			1.) First step: Downgrade all the ways that have a really bad
-			surface (mud, grade5 etc). Those should be downgraded in any
-			case (no matter if path/primary/cycleway/etc). Also, 
-			"cobblestone" should already be downgraded here (otherwise,
-			it would be ignored too often, for example because it is
-			overruled by "bicycle=yes").
-			
-			2.) Upgrade cycle lanes and cycle tracks. Normally, those are
-			paved (great), but they go along main roads, so I suggest a
-			factor of 1.6/1.5 (which is already a big upgrade).
-			
-			3.) Assign a neutral factor to main roads. These are
-			normally paved, but often, there is no tag for the surface:
-			It makes no sense to upgrade only those main roads that just
-			happen to be tagged with paved, asphalt, etc.
-			
-			4.) Upgrade all tracks, paths etc with a paved surface.
-			Very important to do this before "bicycle=yes" (etc).
-			Example: In parks, forests or fields, tracks are often
-			tagged with bicycle=yes. But only a few tracks are tagged
-			as paved. So it is important to check the "paved" first,
-			so that paved / asphalt tracks gets a priority. Otherwise, 
-			all tracks with bicycle=yes would be treated the same.
-			
-			5.) Only in "avoid unpaved" mode: Downgrade all paths and tracks
-			now, even if they might later be marked bicycle=yes/official/etc.
-			
-			6.) Upgrade all ways that are tagged bicycle=yes/official etc.
-			(this should only be done after the distinction between
-			unpaved and paved/asphalt/etc )
-			
-			7.) Downgrade difficult surfaces such as sand, grass etc. 
-			This is done late, because sand / grass are not necessarily
-			very bad. A tag like "sand" is often put for compacted surfaces.
-			So if a sand way is marked "bicycle=yes" before, it should be good.
-			Accordingly, some tags that lead only to a slight upgrade are also
-			put here.
-			
-			8.) Downgrade paths, tracks etc. If up to now, no surface or bicycle
-			tag has been detected, the path has a certain risk of having a bad
-			surface (we just do not know). To make sure, all smaller ways are
-			downgraded now.-->
+			<!-- Cycleways are typically tags attached to a particular road.
+				 See also https://wiki.openstreetmap.org/wiki/Key:cycleway -->
 
-			<if param="avoid_footways">
-				<select value="1.8" t="bicycle" v="official"/>
-				<select value="1.8" t="bicycle" v="designated"/>
-				<select value="1.3" t="bicycle" v="yes"/>
-				<select value="0.1" t="highway" v="footway"/>
-			</if>
+			<!-- Sharrows are often great because they tend to be in quiet streets near parks -->
+			<select value="1.2" t="cycleway"       v="shared_lane"/>     <!-- Sharrows -->
+			<select value="1.2" t="cycleway:left"  v="shared_lane"/>
+			<select value="1.2" t="cycleway:right" v="shared_lane"/>
+			<select value="1.2" t="cycleway"       v="shared"/>          <!-- Obsolete tag for sharrows -->
 
-			<select value="0.1" t="sac_scale" v="mountain_hiking"/>
-			<select value="1.5" t="class:bicycle" v="3"/>
-			<select value="1.3" t="class:bicycle" v="2"/>
-			<select value="1.1" t="class:bicycle" v="1"/>
-			<select value="0.5" t="class:bicycle" v="-1"/>
-			<select value="0.1" t="class:bicycle" v="-2"/>
-			<select value="0.05" t="class:bicycle" v="-3"/>
-			<select value="0.5" t="class:bicycle:mtb" v="3"/>
-			<select value="0.3" t="class:bicycle:mtb" v="2"/>
-			<select value="0.2" t="class:bicycle:mtb" v="1"/>
-			<select value="0.1" t="class:bicycle:mtb" v="-1"/>
-			<select value="0.3" t="mtb:scale" v="1"/>
-			<select value="0.2" t="mtb:scale" v="2"/>
-			<select value="0.1" t="mtb:scale" v="3"/>
-			<select value="0.05" t="mtb:scale" v="4"/>
-			<select value="0.5" t="tracktype" v="grade5"/>
-			<select value="0.2" t="smoothness" v="horrible"/>
-			<select value="0.15" t="smoothness" v="very_horrible"/>
-			<select value="0.1" t="smoothness" v="impassable"/>
-			<select value="0.61" t="osmand_highway_integrity_brouting" v="5"/>
-			<select value="0.4" t="osmand_highway_integrity_brouting" v="6"/>
-			<select value="0.3" t="osmand_highway_integrity_brouting" v="7"/>
-			<select value="0.2" t="osmand_highway_integrity_brouting" v="8"/>
-			<select value="0.1" t="osmand_highway_integrity_brouting" v="9"/>
-			<select value="0.05" t="osmand_highway_integrity_brouting" v="10"/>
-			<select value="0.05" t="osmand_highway_integrity_brouting" v="11"/>
-			<select value="0.05" t="osmand_highway_integrity_brouting" v="12"/>
-			<select value="0.05" t="osmand_highway_integrity_brouting" v="13"/>
-			<select value="0.65" t="surface" v="cobblestone"/>
-			<select value="0.7" t="surface" v="sett"/>
-			<select value="0.5" t="surface" v="unhewn_cobblestone"/>
-             <!-- Three lines above: Added "sett" and "unhewn_cobblestone" which are also needed here.
-            the values for sett and cobblestone should not be too far apart, because "sett" is not used
-            too strictly in maps (often used for cobblestone that is only SLIGHTLY flattened-->
+			<!-- Bike lanes, protected or not, typically happen next to busy roads,
+				 which makes them unpleasant and dangerous at intersections. -->
 
-			<select value="3.2" t="cycleway" v="lane"/>
-			<select value="3.2" t="cycleway:both" v="lane"/>
-			<select value="3.2" t="cycleway" v="opposite_lane"/>
-			<select value="3.2" t="cycleway" v="opposite"/>
-			<select value="2.9" t="cycleway" v="share_busway"/>
-			<select value="2.9" t="cycleway" v="opposite_share_busway"/>
-			<select value="2.9" t="cycleway:both" v="share_busway"/>
-			<select value="3.3" t="cycleway" v="track"/>
-			<select value="3.3" t="cycleway:both" v="track"/>
-			<select value="3.3" t="cycleway" v="opposite_track"/>
-			<select value="2" t="cycleway" v="shared"/>
-			<select value="2" t="cycleway" v="shared_lane"/>
-			<select value="2" t="cycleway:both" v="shared_lane"/>
-			<select value="1.0" t="segregated" v="yes"/>
+			<!-- Unprotected bike lanes -->
+			<select value="0.8" t="cycleway"       v="opposite"/>        <!-- Unprotected contraflow lane -->
+			<select value="0.8" t="cycleway:both"  v="opposite"/>
+			<select value="0.8" t="cycleway:left"  v="opposite"/>
+			<select value="0.8" t="cycleway:right" v="opposite"/>
 
-			<select value="1.0" t="highway" v="primary"/>
-			<select value="1.0" t="highway" v="secondary"/>
-			<select value="1.0" t="highway" v="tertiary"/>
-			<select value="1.0" t="highway" v="service"/>
-			<select value="0.6" t="highway" v="footway"/>
+			<select value="0.8" t="cycleway"       v="opposite_share_busway"/>
+			<select value="0.8" t="cycleway"       v="share_busway"/>    <!-- Shared with buses: not great -->
 
-			<if param="driving_style_prefer_unpaved">
-				<select value="0.05" t="surface" v="asphalt"/>
-				<select value="0.07" t="surface" v="chipseal"/>
-				<select value="0.1" t="surface" v="paved"/>
-				<select value="0.3" t="surface" v="concrete"/>
-				<select value="0.4" t="surface" v="paving_stones"/>
-			</if>
+			<select value="0.8" t="cycleway"       v="lane"/>            <!-- Unprotected bike lane -->
+			<select value="0.8" t="cycleway:both"  v="lane"/>
+			<select value="0.8" t="cycleway:left"  v="lane"/>
+			<select value="0.8" t="cycleway:right" v="lane"/>
 
-			<ifnot param="avoid_footways">
-				<!-- used if avoid_footways=false and "highway"="*" and surface is asphalt, paved ...
-				when avoid_footways=true tag highway=footway more important than type of surface -->
-				<select value="1.35" t="surface" v="asphalt"/>
-				<select value="1.35" t="surface" v="chipseal"/>
-				<select value="1.35" t="surface" v="paved"/>
-				<select value="1.35" t="surface" v="concrete"/>
-				<select value="1.30" t="surface" v="paving_stones"/>
-			</ifnot>
+			<!-- Upgrade multiuse pathways after having dealt with bike lanes,
+				 because all bike lanes are highway=cycleway -->
+			<select value="3.0" t="bicycle"        v="designated"/>
+			<select value="3.0" t="highway"        v="cycleway"/>
+			<select value="3.0" t="segregated"/>
 
-			<if param="avoid_unpaved">
-				<select value="0.3" t="highway" v="track"/>
-				<select value="0.2" t="highway" v="path"/>
-			</if>
+			<!-- Local Cycling Network Routes at are a weak signal that the road is not terrible -->
+			<select value="1.3" t="lcn"            v="yes"/>            <!-- Designated Local Cycling Network route -->
+			<select value="1.3" t="lcn"            v="proposed"/>       <!-- Proposed Local Cycling Network route -->
 
-			<select value="1.35" t="surface" v="asphalt"/>
-			<select value="1.35" t="surface" v="chipseal"/>
-			<select value="1.35" t="surface" v="paved"/>
-			<select value="1.35" t="surface" v="concrete"/>
-			<select value="1.30" t="surface" v="paving_stones"/>
-			<select value="1.35" t="osmand_highway_integrity_brouting" v="0"/>
-			<select value="1.3" t="osmand_highway_integrity_brouting" v="1"/>
+			<!-- Downgrade medium-high speed roads that don't have protected bike lanes -->
+			<select value="0.3" t="maxspeed"       v="50"/>
+			<select value="0.3" t="lanes"          v="5"/>
+			<select value="0.4" t="lanes"          v="4"/>
+			<select value="0.7" t="lanes"          v="3"/>
 
-			<select value="3" t="highway" v="cycleway"/>
-			<!-- I have downgraded cycleways here and upgraded their
-			kmh value at the same time. First, cycleways with
-			asphalt yes should get a slight upgrade (there are also
-			cycleways with compacted). Second, the end value for
-			cycleways should be lower than the value for paths and
-			footways with bicycle designated. Cycleways are often
-			along main roads, whereas the attractive ways for
-			bicycles (in parks or along rivers) are normally tagged
-			bicycle=designated or yes. -->
+			<!-- Roads manually classified as good for cycling -->
+			<select value="1.4" t="class:bicycle"  v="3"/>              <!-- Somebody tagged this as a great  cycling route -->
+			<select value="1.3" t="class:bicycle"  v="2"/>              <!-- Somebody tagged this as a good   cycling route -->
+			<select value="1.2" t="class:bicycle"  v="1"/>              <!-- Somebody tagged this as a decent cycling route -->
 
-			<select value="1.8" t="bicycle" v="official"/>
-			<select value="1.8" t="bicycle" v="designated"/>
-			<select value="1.3" t="bicycle" v="yes"/>
-			<select value="0.3" t="footway" v="sidewalk"/>
-			<!-- the value for bicycle=yes needs to be smaller than the
- 			values for paved and asphalt. Reason: Often you have areas with
-			several paths that are tagged bicycle yes, but only some of these
-			paths are also tagged paved. In that case, the paved paths should
- 			get a higher priority. -->
+			<!-- Roads with lane markings are systematically bad, even when they disallow HGV or are tagged as LCNs -->
+			<select value="0.6" t="lane_markings" v="yes"/>
+			<select value="1.1" t="hgv"            v="no"/>             <!-- Heavy Goods Vehicles (i.e. trucks) disallowed -->
 
-			<select value="1.1" t="surface" v="compacted"/>
-			<select value="1.1" t="surface" v="fine_gravel"/>
-			<select value="1.0" t="surface" v="wood"/>
-			<select value="1.1" t="osmand_highway_integrity_brouting" v="2"/>
-			<select value="0.92" t="osmand_highway_integrity_brouting" v="3"/>
-			<select value="0.8" t="osmand_highway_integrity_brouting" v="4"/>
-			<select value="1.3" t="smoothness" v="excellent"/>
-			<select value="1.0" t="smoothness" v="good"/>
-			<select value="0.9" t="smoothness" v="intermediate"/>
-			<select value="1.3" t="tracktype" v="grade1"/>
-			<select value="1.15" t="tracktype" v="grade2"/>
-			<select value="1.0" t="tracktype" v="grade3"/>
-			<select value="0.7" t="tracktype" v="grade4"/>
-			<select value="0.9" t="surface" v="gravel"/>
-			<select value="0.8" t="surface" v="unpaved"/>
-			<select value="0.8" t="smoothness" v="bad"/>
-			<select value="0.50" t="surface" v="dirt"/>
-			<select value="0.45" t="surface" v="sand"/>
-			<select value="0.75" t="surface" v="earth"/>
-			<select value="0.65" t="surface" v="grass"/>
-			<select value="0.75" t="surface" v="ground"/>
-			<select value="0.5" t="surface" v="mud"/>
-			<select value="0.55" t="surface" v="laterite"/>
-			<select value="0.60" t="surface" v="clay"/>
-			<select value="0.5" t="smoothness" v="very_bad"/>
-			<select value="1.2" t="route_bicycle"/> 
-			<!-- If a part of a bicycle route has a surface tag, it will have
-			been upgraded or downgraded up to this point. The value
-			1.2 here is applied to all bicycle routes with no surface tag. -->
-			<select value="1.25" t="highway" v="residential"/>
-			<!-- New: The factor for residential is better placed here, so that we can
-			first downgrade all residential that are tagged with a bad surface.
-			Overpass shows many cases of residential with sand, unpaved, etc.
-			And: Even in big cities, the surface of residential is often not tagged
-			at all. So residential roads that have no surface tag, now get a slightly
-			lower value than those with asphalt or paved. The value of 1.25 is
-			right because it should be close to the 1.35 for paved. Reason: Many 
-			residential roads still have no surface tag at all. Most of them are 
-			asphalt (but we do not know for sure). So, they should be downgraded
-			a bit (to take into account that they might be unpaved), but not too much
-			(because most of them will still be paved). -->
+			<!-- Now that we have addressed all cycleways and bike lanes, only streets and paths are left. -->
 
-			<select value="1.25" t="highway" v="living_street"/>
-			<select value="1.25" t="highway" v="unclassified"/>
-			<select value="1.0" t="highway" v="road"/>
-			<select value="0.7" t="highway" v="track"/>
-			<select value="0.6" t="highway" v="path"/>
+			<!-- Ramps are okay -->
+			<select value="0.8" t="ramp:bicycle"   v="yes"/>
+			<select value="0.8" t="ramp:bicycle"   v="automatic"/>
+			<select value="0.8" t="ramp:stroller"  v="yes"/>
+			<select value="0.8" t="ramp:wheelchair" v="yes"/>
+			<select value="0.8" t="ramp"           v="separate"/>
 
-			<if param="driving_style_speed">
-				<select value="1.4" t="highway" v="motorway"/>
-				<select value="1.3" t="highway" v="motorway_link"/>
-				<select value="1.4" t="highway" v="trunk"/>
-				<select value="1.3" t="highway" v="trunk_link"/>
-			</if>
-			<select value="0.5" t="highway" v="motorway"/>
-			<select value="0.5" t="highway" v="motorway_link"/>
-			<select value="0.5" t="highway" v="trunk"/>
-			<select value="0.5" t="highway" v="trunk_link"/>
+			<!-- We set residential streets as 1.0 to act as a yardstick -->
+			<select value="1.2" t="motor_vehicle"  v="destination"/>    <!-- Streets where through traffic is disallowed are nice -->
+			<select value="0.8" t="highway"        v="service"/>
+			<select value="1.0" t="highway"        v="residential"/>    <!-- Our (arbitrary) yardstick -->
+			<select value="0.8" t="highway"        v="unclassified"/>
+			<select value="0.8" t="lanes"          v="2"/>
+			<select value="0.2" t="highway"        v="tertiary"/>
+			<select value="0.8" t="service"        v="parking_aisle"/>
+			<select value="0.9" t="smoothness"     v="bad"/>
+			<select value="0.7" t="smoothness"     v="very_bad"/>
 
+			<!-- Downgrade indoor footpaths -->
+			<select value="0.3" t="indoor"         v="yes"/>
+			<select value="0.5" t="tunnel"         v="yes"/>
+
+			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
+			<select value="2.0" t="surface"        v="asphalt"/>
+
+			<!-- After dealing with asphalt "sidewalks", discourage the algorithm from riding on sidewalks next to busy roads -->
+			<select value="0.3"  t="footway"       v="sidewalk"/>
+			<select value="0.7" t="footway"        v="crossing"/>
+
+			<!-- Significantly upgrade paths and foot paths.
+				 These are sometimes multiuse paths with incorrect labels,
+				 and in any case they tend to be inside nice parks, away from cars -->
+			<select value="2.0" t="highway"        v="path"/>
+			<select value="2.0" t="leisure"        v="track"/>
+			<select value="1.6" t="highway"        v="footway"/>
+			<select value="1.6" t="surface"        v="paving_stones"/>
+			<select value="2.0" t="osmand_highway_integrity_brouting" v="0"/>
+			<select value="2.0" t="osmand_highway_integrity_brouting" v="1"/>
+
+			<!-- Discourage riding private ways and places flagged as bicycle=no -->
+			<select value="0.7" t="bicycle"        v="private"/>
+			<select value="0.7" t="access"         v="private"/>
+			<select value="0.5" t="access"         v="no"/>
+
+			<!-- Discourage places not meant for bicycles, although these are often poorly tagged -->
+			<select value="0.9" t="bicycle"        v="dismount"/>
+			<select value="0.7" t="bicycle"        v="no"/>
+
+			<!-- Neutral priority for anything else -->
+			<select value="0.9"/>
 		</way>
 
-		<way attribute="destination_priority">
-		     <select value="0" t="osmand_via_copy" v="yes"/>
-		     <select value="0.5" t="tunnel" v="yes"/>
-		</way>
-
+		<!-- Penalty displayed to the user but NOT used by the routing algorithm -->
 		<point attribute="obstacle_time">
-			<select value="10" t="barrier" v="cycle_barrier"/>
-			<select value="15" t="barrier" v="gate"/>
-			<select value="20" t="barrier" v="lift_gate"/>
-			<select value="20" t="barrier" v="swing_gate"/>
-			<select value="15" t="barrier" v="log"/>
-			<select value="5"  t="barrier"/>
-			<select value="15" t="highway" v="traffic_signals"/>
-			<select value="10" t="crossing" v="unmarked"/>
-			<select value="5"  t="crossing" v="uncontrolled"/>
-			<select value="15" t="crossing" v="traffic_signals"/>
-			<select value="15" t="highway" v="stop"/>
-			<select value="7"  t="highway" v="give_way"/>
-			<select value="200" t="ford"/>
-			<select value="25" t="railway" v="crossing"/>
-			<select value="25" t="railway" v="level_crossing"/>
-			<select value="5"  t="railway" v="tram_level_crossing"/>
+			<!-- Raised curbs in all their forms are not fun. Other types of curbs are fine -->
+			<select value="10" t="kerb" v="raised"/>
+			<select value="10" t="kerb" v="yes"/>
+			<select value="10" t="kerb" v="normal"/>
 
+			<!-- Cycle gates and similar barriers slow us down -->
+			<select value="15"   t="barrier" v="cycle_barrier"/>
+			<select value="15"  t="barrier" v="gate"/>
+			<select value="20"  t="barrier" v="lift_gate"/>
+			<select value="20"  t="barrier" v="swing_gate"/>
+			<select value="20"  t="barrier" v="log"/>
+
+			<select value="15" t="highway"  v="traffic_signals"/>
+			<select value="15" t="crossing" v="traffic_signals"/>
+			<select value="5" t="crossing"  v="unmarked"/>
+			<select value="5"  t="crossing" v="uncontrolled"/>
+
+			<select value="5" t="highway" v="stop"/>
+			<select value="5"  t="highway" v="give_way"/>
+
+			<select value="30" t="ford"/>
+			<select value="15" t="railway" v="crossing"/>
+			<select value="15" t="railway" v="level_crossing"/>
+			<select value="15" t="railway" v="tram_level_crossing"/>
+			<select value="15" t="railway" v="subway_entrance"/>
 		</point>
 
+		<!-- Penalty used by the routing algorithm but NOT displayed to the user -->
 		<point attribute="obstacle">
-			<if param="avoid_borders">
-				<select value="-1" t="barrier" v="border_control"/>
-			</if>
 
-			<select value="0" t="red_turn:straight:bicycle" v="yes"/>
-			<if param="driving_style_safety">
-				<select value="16" t="crossing" v="traffic_signals"/>
-				<select value="16" t="crossing" v="island;traffic_signals"/>
-				<select value="27" t="highway" v="traffic_signals"/>
-			</if>
-			<if param="short_way">
-				<select value="3" t="crossing" v="traffic_signals"/>
-				<select value="2" t="crossing" v="island;traffic_signals"/>
-				<select value="3" t="highway" v="traffic_signals"/>
-			</if>
-			<!-- Lines above: These values are only a workaround. They apply until 
-			one issue is resolved: The triple counting of traffic lights at main
-			junctions. This can hopefully be resolved within map rendering.
-			Any combination of values that we put here (into the routing.xml)
-			leads to routing errors. The above is only a compromise to minimize
-			those errors.-->
-			
-			<select value="6" t="crossing" v="traffic_signals"/>
-			<select value="1" t="crossing" v="uncontrolled"/>
-			<select value="3" t="crossing" v="unmarked"/>
-			<select value="1" t="crossing" v="island"/>
-			<!-- Lines above: These values should not get too high, because
-			in maps, crossing=island is often combined with either two nodes
-			"crossing=unmarked" or two nodes "crossing=traffic_signals".
-			So, often you get triple counting here as well. And the crossing
-			of a main road very often cannot get a penalty at all: Often,
-			a crossing is not marked as a crossing and this makes it impossible
-			to apply any penalty. So it would make no sense to just apply a high
-			penalty on some cases. -->
-			<select value="5" t="crossing" v="island;traffic_signals"/>
-			<select value="12" t="highway" v="traffic_signals"/>
-			<select value="55"  t="highway" v="steps"/>
-			<select value="15"  t="bicycle" v="dismount"/>
-			<select value="200" t="ford" v="yes"/>
-			<select value="300" t="amenity" v="ferry_terminal"/>
+			<!-- Points where crossing is not possible. -->
+			<!-- <select value="-1" t="vehicle" v="no"/> -->
+			<select value="-1" t="barrier"        v="full-height_turnstile"/>
+			<select value="-1" t="barrier"        v="spikes"/>
+			<select value="-1" t="barrier"        v="stile"/>
+			<select value="-1" t="barrier"        v="turnstile"/>
+			<select value="-1" t="barrier"        v="bar"/>
+			<select value="-1" t="barrier"        v="barrier_board"/>
+			<select value="-1" t="barrier"        v="jersey_barrier"/>
+			<select value="-1" t="class:bicycle"  v="-3"/>
 
-			<!-- ignore bicycle=no on highway=crossing -->
+			<!-- Most gates are not fully tagged and are actually open, including many bicycle barriers -->
+			<ifnot param="allow_access_no">
+				<select value="-1" t="access"  v="no"/>
+			</ifnot>
+			<select value="-1" t="locked"  v="yes"/>
+
+			<!-- Raised curbs in all their forms are not fun. Other types of curbs are fine -->
+			<select value="10" t="kerb" v="raised"/>
+			<select value="10" t="kerb" v="yes"/>
+			<select value="10" t="kerb" v="normal"/>
+
+			<!-- Cycle gates and similar barriers slow us down -->
+			<select value="5"   t="barrier" v="cycle_barrier"/>
+			<select value="5"   t="barrier" v="gate"/>
+			<select value="10"  t="barrier" v="lift_gate"/>
+			<select value="10"  t="barrier" v="swing_gate"/>
+
+			<!-- Note an unresolved issue: The triple counting of traffic lights at main
+			 junctions. This can hopefully be resolved within map rendering.
+			 Any combination of values that we put here (into the routing.xml)
+			 leads to routing errors. The following is only a compromise to minimize
+			 those errors.
+
+			 In maps, crossing=island is often combined with either two nodes
+			 "crossing=unmarked" or two nodes "crossing=traffic_signals".
+			 So, often you get triple counting here as well. And the crossing
+			 of a main road very often cannot get a penalty at all: Often,
+			 a crossing is not marked as a crossing and this makes it impossible
+			 to apply any penalty. So it would make no sense to just apply a high
+			 penalty on some cases. -->
+
+			<!-- We actually prefer crossings with traffic lights, as they are safer,
+			 so we mark them as having zero overhead, while other types of crossings
+			 introduce a slight delay -->
+
+			<select value="0" t="crossing" v="traffic_signals"/>
+			<select value="0" t="crossing" v="island;traffic_signals"/>
+			<select value="0" t="highway" v="traffic_signals"/>
+			<select value="30" t="direction" v="forward"/>     <!-- Typically used with highway="stop" -->
+			<select value="30" t="direction" v="backward"/>    <!-- Typically used with highway="stop" -->
+
+			<!-- Ignore bicycle=no on highway=crossing -->
 			<select value="0" t="highway" v="crossing"/>
-
 			<select value="-1" t="bicycle" v="no"/>
+
+			<!-- Generic filters to avoid going through places where vehicles and bikes in particular are disallowed -->
 			<select value="0"  t="bicycle" v="yes"/>
 			<select value="0"  t="bicycle" v="permissive"/>
 			<select value="0"  t="bicycle" v="designated"/>
 			<select value="0"  t="bicycle" v="official"/>
 
-			<select value="-1" t="vehicle" v="no"/>
 			<select value="0" t="vehicle" v="agricultural"/>
 			<select value="0" t="vehicle" v="forestry"/>
-			<select value="0" t="vehicle" v="agricultural;forestry"/>
-			<select value="0" t="vehicle" v="forestry;agricultural"/>
 			<select value="0"  t="vehicle" v="yes"/>
 			<select value="0"  t="vehicle" v="permissive"/>
 			<select value="0"  t="vehicle" v="designated"/>
 
-			<select value="-1" t="access" v="no"/>
-			<select value="0" t="access" v="agricultural"/>
-			<select value="0" t="access" v="forestry"/>
-			<select value="0" t="access" v="agricultural;forestry"/>
-			<select value="0" t="access" v="forestry;agricultural"/>
-			<select value="0"  t="access" v="yes"/>
-			<select value="0"  t="access" v="permissive"/>
-			<if param="allow_private">
-				<select value="180"  t="access" v="private"/>
-			</if>
-			<select value="-1" t="access" v="private"/>
-
-			<select value="1"   t="barrier" v="height_restrictor"/>
-			<select value="1"   t="barrier" v="coupure"/>
-
-			<!--<select value="-1" t="crossing" v="no"/>-->
-
+			<!-- These types of barriers are navigable, but they slow us down -->
+			<select value="5" t="highway" v="stop"/> <!-- All-way stops, since "forward" and "backward" stop signs are captured above -->
+			<select value="10" t="barrier" v="block"/>
+			<select value="15"  t="highway" v="steps"/>
+			<select value="15"  t="bicycle" v="dismount"/>
+			<select value="20" t="barrier" v="cattle_grid"/>
+			<select value="20" t="barrier" v="chain"/>
+			<select value="20" t="barrier" v="rope"/>
+			<select value="20" t="ford" v="yes"/>
+			<select value="300" t="amenity" v="ferry_terminal"/>
 		</point>
 
 		<way attribute="penalty_transition">
-			<if param="avoid_tunnels">
-				<select value="200" t="tunnel" v="yes"/>
-				<select value="150" t="tunnel" v="avalanche_protector"/>
-			</if>
-			<if param="driving_style_balance">
-				<select value="5" t="highway" v="residential"/>
-			</if>
-			<select value="45" t="area" v="yes"/>
-			<!-- <if param="driving_style_balance">
-				<select value="1" t="highway" v="trunk"/>
-				<select value="2" t="highway" v="trunk_link"/>
-				<select value="3" t="highway" v="primary"/>
-				<select value="4" t="highway" v="primary_link"/>
-				<select value="6" t="highway" v="secondary"/>
-				<select value="7" t="highway" v="secondary_link"/>
-				<select value="20" t="highway" v="tertiary"/>
-				<select value="26" t="highway" v="tertiary_link"/>
-				<select value="50" t="highway" v="residential"/>
-				<select value="50" t="highway" v="living_street"/>
-				<select value="52" t="highway" v="service"/>
-				<select value="58" t="highway" v="track"/>
-				<select value="60" t="highway" v="footway"/>
-				<select value="65" t="highway" v="path"/>
-				<select value="70"/>
-			</if>
-			<if param="driving_style_speed">
-				<select value="3" t="highway" v="trunk"/>
-				<select value="4" t="highway" v="trunk_link"/>
-				<select value="7" t="highway" v="primary"/>
-				<select value="8" t="highway" v="primary_link"/>
-				<select value="10" t="highway" v="secondary"/>
-				<select value="12" t="highway" v="secondary_link"/>
-				<select value="80" t="highway" v="tertiary"/>
-				<select value="51" t="highway" v="tertiary_link"/>
-				<select value="52" t="highway" v="residential"/>
-				<select value="52" t="highway" v="living_street"/>
-				<select value="85" t="highway" v="service"/>
-				<select value="86" t="highway" v="track"/>
-				<select value="87" t="highway" v="footway"/>
-				<select value="87" t="highway" v="path"/>
-				<select value="90"/>
-			</if>-->
+			<!-- We don't penalize transitions because:
+					 A) It makes the A* search heuristic work worse, and at the same time,
+					 B) The penalty is applied symmetrically regardless of whether you transition from A to B, or from B to A,
+						which means that these penalties can't be used to decrease the likelyhood of going from small streets to big busy roads,
+						without at the same time also penalizing equally moving from big busy roads to small streets.
+			-->
+			<select value="0"/>
 		</way>
 	</routingProfile>
 
@@ -3429,568 +3162,6 @@
 
 		<point attribute="obstacle_time">
 		</point>
-	</routingProfile>
-
-	<routingProfile name="Urban Bike Commuting" baseProfile="bicycle" restrictionsAware="true" minSpeed="2" defaultSpeed="17" maxSpeed="33" sharpTurn="10" slightTurn="6" followSpeedLimitations="false" onewayAware="true" heuristicCoefficient="1.2">
-		<attribute name="conflictExemptHighways" value="footway,cycleway,path,pedestrian,steps,bridleway" />
-
-		<parameter id="allow_ramps" name="Allow ramps" description="Allow bike, stroller and wheelchair ramps" type="boolean" default="true"/>
-		<parameter id="allow_stairs" name="Allow all stairs" description="Allow all stairs, with or without bike ramps" type="boolean" default="false"/>
-		<parameter id="allow_private" name="Allow private access" description="Allow routing through private roads" type="boolean" default="false"/>
-		<parameter id="allow_access_no" name="Allow access=no" description="Allow routing through ways tagged as access=no" type="boolean" default="true"/>
-		<parameter id="height_obstacles" name="Use elevation data" description="Use terrain elevation data provided by SRTM, ASTER and EU-DEM" type="boolean" default="false"/>
-		<parameter id="conflict_lane_time" name="Time per conflicting lane" description="Additional time in seconds per conflicting motor lane at a junction" type="numeric" values="0,10,20,30,40,60" valueDescriptions="0 s,10 s,20 s,30 s,40 s,60 s" default="30"/>
-		<parameter id="conflict_lane_change_time" name="Time per lane change" description="Additional time in seconds per lane change at a junction" type="numeric" values="0,10,20,30,40,60" valueDescriptions="0 s,10 s,20 s,30 s,40 s,60 s" default="20"/>
-
-		<way attribute="access">
-			<!-- Avoid ways that physically can't be accessed -->
-			<select value="-1" t="osmand_change" v="delete"/>
-			<select value="-1" t="highway" v="proposed"/>
-			<select value="-1" t="highway" v="construction"/>
-			<select value="-1" t="construction" v="yes"/>
-
-			<!-- Avoid ways where bikes aren't allowed -->
-			<if param="allow_access_no">
-				<select value="-1" t="access" v="no"/>
-			</if>
-
-			<!-- These are often mistagged and actually mean 'I rode here once and didn't like it'.
-				 <select value="-1" t="bicycle" v="no"/>
-			-->
-			<select value="-1" t="highway" v="busway"/>
-			<select value="-1" t="busway"/>
-			<select value="-1" t="bus" v="designated"/>
-
-			<!-- Avoid ways that are unsafe for cycling -->
-			<!-- * Too fast. TBD: Use <gt> tag -->
-			<!-- <select value="-1" t="maxspeed" v="60"/> --> <!-- Sometimes secondary roads are mistagged as 60Kph -->
-			<select value="-1" t="maxspeed" v="70"/>
-			<select value="-1" t="maxspeed" v="80"/>
-			<select value="-1" t="maxspeed" v="90"/>
-			<select value="-1" t="maxspeed" v="100"/>
-			<select value="-1" t="maxspeed" v="110"/>
-			<select value="-1" t="maxspeed" v="120"/>
-
-			<!-- * Too wide -->
-			<select value="-1" t="lanes"   v="6"/>
-			<select value="-1" t="lanes"   v="7"/>
-			<select value="-1" t="lanes"   v="8"/>
-			<select value="-1" t="lanes"   v="9"/>
-
-			<!-- * Expressways and arterial roads -->
-			<select value="-1" t="motorroad" v="yes"/>
-			<select value="-1" t="highway" v="motorway"/>
-			<select value="-1" t="highway" v="motorway_link"/>
-			<select value="-1" t="highway" v="trunk"/>
-			<select value="-1" t="highway" v="trunk_link"/>
-			<select value="1" t="highway" v="primary_link"/> <!-- Allow primary and secondary roads because e.g. Bloor West is primary -->
-			<select value="1" t="highway" v="primary"/>
-			<select value="1" t="highway" v="secondary"/>
-			<select value="1" t="highway" v="secondary_link"/>
-
-			<!-- Avoid ways that are too technically demanding -->
-			<select value="-1" t="sac_scale" v="demanding_mountain_hiking"/>
-			<select value="-1" t="sac_scale" v="alpine_hiking"/>
-			<select value="-1" t="sac_scale" v="demanding_alpine_hiking"/>
-			<select value="-1" t="sac_scale" v="difficult_alpine_hiking"/>
-
-			<select value="-1" t="mtb:scale" v="2"/>
-			<select value="-1" t="mtb:scale" v="3"/>
-			<select value="-1" t="mtb:scale" v="4"/>
-			<select value="-1" t="mtb:scale" v="5"/>
-			<select value="-1" t="mtb:scale" v="6"/>
-
-			<select value="-1" t="mtb:scale:imba" v="2"/>
-			<select value="-1" t="mtb:scale:imba" v="3"/>
-			<select value="-1" t="mtb:scale:imba" v="4"/>
-			<select value="-1" t="mtb:scale:imba" v="5"/>
-			<select value="-1" t="mtb:scale:imba" v="6"/>
-
-			<select value="-1" t="smoothness" v="horrible"/>
-			<select value="-1" t="smoothness" v="very_horrible"/>
-			<select value="-1" t="smoothness" v="impassable"/>
-
-			<select value="-1" t="class:bicycle"  v="-3"/>
-
-			<!-- Avoid ways that the user has explicitly rejected -->
-			<ifnot param="allow_private">
-				<select value="-1" t="access" v="private"/>
-				<select value="-1" t="vehicle" v="private"/>
-			</ifnot>
-
-			<if param="avoid_fords">
-				<select value="-1" t="ford" v="yes"/>
-			</if>
-
-			<if param="allow_ramps">
-				<select value="1" t="ramp:bicycle" v="yes"/>
-				<select value="1" t="ramp:bicycle" v="automatic"/>
-				<select value="1" t="ramp:stroller" v="yes"/>
-				<select value="1" t="ramp:wheelchair" v="yes"/>
-				<select value="1" t="ramp" v="separate"/>
-			</if>
-
-			<!-- * Test for stairs _after_ testing for ramps, since ramps are often associated with stairs -->
-			<ifnot param="allow_stairs">
-				<select value="-1" t="highway" v="steps"/>
-			</ifnot>
-
-			<!-- Explicitly allow safe roads, sorted from safest to more questionable -->
-			<select value="1" t="route_bicycle"/>
-			<select value="1" t="highway" v="cycleway"/>
-			<select value="1" t="bicycle" v="yes"/>
-			<select value="1" t="bicycle" v="designated"/>
-			<select value="1" t="bicycle" v="permissive"/>
-			<select value="1" t="bicycle" v="destination"/>
-			<select value="1" t="bicycle" v="dismount"/>
-
-			<select value="1" t="highway" v="path"/>
-			<select value="1" t="leisure" v="track"/>
-			<select value="1" t="highway" v="track"/>
-			<select value="1" t="highway" v="footway"/>
-			<select value="1" t="highway" v="byway"/>
-			<select value="1" t="highway" v="pedestrian"/>
-			<select value="1" t="highway" v="bridleway"/>
-			<select value="1" t="highway" v="living_street"/>
-			<select value="1" t="highway" v="residential"/>
-			<select value="1" t="highway" v="service"/>
-			<select value="1" t="highway" v="driveway"/>
-			<select value="1" t="public_transport" v="platform"/>
-			<select value="1" t="man_made" v="pier"/>
-			<select value="1" t="route" v="ferry"/>
-			<select value="1" t="highway" v="unclassified"/>
-			<select value="1" t="highway" v="steps"/>
-			<select value="1" t="highway" v="tertiary"/>
-
-			<!-- Refuse any loose ends that we haven't addressed yet, just in case -->
-			<select value="-1"/>
-		</way>
-
-		<way attribute="oneway">
-			<select value="0" t="cycleway" v="opposite_lane"/>
-			<select value="0" t="cycleway" v="opposite_track"/>
-			<select value="0" t="cycleway" v="opposite_share_busway"/>
-			<select value="0" t="cycleway" v="opposite"/>
-			<select value="0" t="oneway:bicycle" v="no"/>
-			<select value="1" t="oneway:bicycle" v="yes"/>
-			<select value="-1" t="oneway:bicycle" v="-1"/>
-
-			<select value="1" t="oneway:vehicle" v="yes"/>
-			<select value="0" t="oneway:vehicle" v="no"/>
-			<select value="-1" t="oneway:vehicle" v="-1"/>
-
-			<select value="1" t="oneway" v="yes"/>
-			<select value="1" t="oneway" v="1"/>
-			<select value="-1" t="oneway" v="-1"/>
-			<!-- Following line because junction=circular is converted to roundabout, but is not necessarily oneway=yes -->
-			<select value="0" t="oneway" v="no"/>
-			<select value="1" t="roundabout" v="yes"/>
-			<select value="1" t="junction" v="roundabout"/>
-		</way>
-
-		<way attribute="speed" type="speed">
-			<!-- Maximum speed in Km/h -->
-
-			<!-- The speed at which we can climb stairs depends primarily on whether there is a ramp or not -->
-			<select value="3" t="ramp:bicycle" v="yes"/>
-			<select value="3" t="ramp:bicycle" v="automatic"/>
-			<select value="5" t="ramp:stroller" v="yes"/>
-			<select value="5" t="ramp:wheelchair" v="yes"/>
-			<select value="1.5" t="highway" v="steps"/>
-
-			<!-- Special speeds for dismounting or going by ferry -->
-			<select value="6" t="bicycle" v="dismount"/>
-			<select value="10" t="route"   v="ferry"/>
-
-			<!-- Slow speeds for poor surfaces -->
-			<select value="4" t="surface" v="mud"/>
-			<select value="4" t="surface" v="sand"/>
-			<select value="5" t="surface" v="woodchips"/>
-			<select value="10" t="surface" v="grass"/>
-			<!-- <select value="10" t="surface" v="gravel"/> -->
-			<select value="10" t="surface" v="dirt"/>
-			<select value="10" t="surface" v="earth"/>
-			<select value="10" t="surface" v="fine_gravel"/>
-			<select value="10" t="surface" v="compacted"/>
-			<select value="10" t="surface" v="metal"/>
-			<select value="10" t="surface" v="wood"/>
-			<select value="12" t="surface" v="sett"/>
-
-			<!-- Slow speeds for narrow ways or ways shared with pedestrians -->
-			<select value="6" t="cycleway" v="crossing"/>
-			<select value="6"  t="footway" v="sidewalk"/>
-			<select value="6"  t="footway" v="crossing"/>
-			<select value="6"  t="public_transport" v="platform"/>
-			<select value="10" t="service" v="parking_aisle"/>
-			<select value="10" t="highway" v="unclassified"/>
-			<select value="10" t="highway" v="pedestrian"/>
-			<select value="10" t="highway" v="living_street"/>
-			<select value="12" t="highway" v="footway"/>
-			<select value="12" t="man_made" v="pier"/>
-			<select value="15" t="highway" v="service"/>
-
-			<!-- Default speed for a wide paved road or cycleway -->
-			<select value="20"/>
-		</way>
-
-		<way attribute="obstacle_srtm_alt_speed">
-			<if param="height_obstacles">
-				<gt value1="-100" value2=":incline">
-					<select value="-1" t="osmand_highway_integrity_brouting_low" v="yes"/>
-					<select value="-1" t="highway" v="path"/>
-					<select value="-1" t="highway" v="track"/>
-				</gt>
-				<gt value1="-25" value2=":incline">
-					<select value="180" t="osmand_highway_integrity_brouting_low" v="yes"/>
-					<select value="180" t="highway" v="path"/>
-					<select value="170" t="highway" v="track"/>
-				</gt>
-				<gt value1="-17" value2=":incline">
-					<select value="150" t="osmand_highway_integrity_brouting_low" v="yes"/>
-					<select value="150" t="highway" v="path"/>
-					<select value="140" t="highway" v="track"/>
-				</gt>
-				<gt value1="-9" value2=":incline">
-					<select value="30" t="osmand_highway_integrity_brouting_low" v="yes"/>
-					<select value="30" t="highway" v="path"/>
-					<select value="25" t="highway" v="track"/>
-				</gt>
-				<gt value1="-3" value2=":incline">
-					<select value="2" t="osmand_highway_integrity_brouting_low" v="yes"/>
-					<select value="2" t="highway" v="path"/>
-					<select value="2" t="highway" v="track"/>
-				</gt>
-				<if param="relief_smoothness_factor_more_plains">
-					<gt value1="3" value2=":incline">
-						<select value="2"/>
-					</gt>
-					<gt value1="7" value2=":incline">
-						<select value="12"/>
-					</gt>
-					<gt value1="13" value2=":incline">
-						<select value="30"/>
-					</gt>
-					<gt value1="25" value2=":incline">
-						<select value="50"/>
-					</gt>
-					<select value="74"/>
-				</if>
-				<if param="relief_smoothness_factor_hills">
-					<gt value1="0" value2=":incline">
-						<select value="128"/>
-					</gt>
-					<gt value1="3" value2=":incline">
-						<select value="64"/>
-					</gt>
-					<gt value1="7" value2=":incline">
-						<select value="17"/>
-					</gt>
-					<gt value1="13" value2=":incline">
-						<select value="10"/>
-					</gt>
-					<gt value1="25" value2=":incline">
-						<select value="8"/>
-					</gt>
-					<select value="2"/>
-				</if>
-				<gt value1="3" value2=":incline">
-					<select value="2"/>
-				</gt>
-				<gt value1="7" value2=":incline">
-					<select value="8"/>
-				</gt>
-				<gt value1="13" value2=":incline">
-					<select value="16"/>
-				</gt>
-				<gt value1="25" value2=":incline">
-					<select value="32"/>
-				</gt>
-				<select value="48"/>
-			</if>
-		</way>
-
-		<way attribute="priority">
-			<!-- Priority is a factor that represents how desirable a road is, *ignoring* the speed at which you can travel.
-				 It encompasses safety (both perceived and real, both your own and others), noise, surface, etc. -->
-
-			<!-- Account for rarely found explict "bikeability" tags, as those are a very strong signal -->
-			<select value="0.1" t="class:bicycle"  v="-2"/> <!-- Note: Sidewalks should have higher priority than this -->
-			<select value="0.3" t="class:bicycle"  v="-1"/>
-
-			<!-- Protected bike lanes are almost invariably next to busy roads -->
-			<select value="1.3" t="cycleway"       v="track"/>           <!-- Protected bike lane -->
-			<select value="1.3" t="cycleway:both"  v="track"/>
-			<select value="1.3" t="cycleway:left"  v="track"/>
-			<select value="1.3" t="cycleway:right" v="track"/>
-			<select value="1.3" t="cycleway"       v="opposite_track"/>  <!-- Protected contraflow lane -->
-			<select value="1.3" t="cycleway:both"  v="opposite_track"/>
-			<select value="1.3" t="cycleway:left"  v="opposite_track"/>
-			<select value="1.3" t="cycleway:right" v="opposite_track"/>
-
-			<!-- Downgrade fast or wide roads, even if they have bike lanes, because they are scary regardless -->
-			<select value="0.1" t="highway"        v="primary"/>
-			<select value="0.1" t="highway"        v="primary_link"/>
-			<select value="0.1" t="highway"        v="secondary"/>
-			<select value="0.1" t="highway"        v="secondary_link"/>
-			<select value="0.2" t="maxspeed"       v="60"/>
-			<select value="0.1" t="lanes"          v="6"/>
-
-			<!-- Downgrade very poor surfaces and technical ways, as they are exhausting and make the bike dirty.
-				 Streets with tram tracks are a risk for crashing, particularly in winter -->
-			<select value="0.5" t="surface"        v="mud"/>
-			<select value="0.5" t="sac_scale"      v="mountain_hiking"/>
-			<select value="0.5" t="mtb:scale"      v="1"/>
-			<select value="0.5" t="surface"        v="sand"/>
-			<select value="0.7" t="surface"        v="woodchips"/>
-			<select value="0.8" t="surface"        v="grass"/>
-			<select value="0.8" t="informal"       v="yes"/>
-			<select value="0.8" t="sac_scale"      v="hiking"/>
-			<select value="0.8" t="mtb:scale"      v="0"/>
-			<select value="0.8" t="embedded_rails:lanes"/>
-			<!--
-			<select value="0.8" t="surface"        v="gravel"/>
-			<select value="0.8" t="surface"        v="ground"/>
-			<select value="0.8" t="surface"        v="dirt"/>
-			<select value="0.9" t="surface"        v="compacted"/>
-			<select value="0.9" t="surface"        v="fine_gravel"/>
-			-->
-
-			<!-- Dismounting is never fun -->
-			<select value="0.8" t="highway"        v="steps"/>
-			<select value="0.8" t="bicycle"        v="dismount"/>
-
-			<!-- Traffic calming measures, lack of heavy vehicles, and slow speeds are all great signs -->
-			<select value="1.4" t="traffic_calming"/>
-			<select value="1.2" t="lane_markings"  v="no"/>
-			<select value="1.2" t="maxspeed"       v="20"/>
-			<select value="1.2" t="maxspeed"       v="30"/>
-
-			<!-- Cycleways are typically tags attached to a particular road.
-				 See also https://wiki.openstreetmap.org/wiki/Key:cycleway -->
-
-			<!-- Sharrows are often great because they tend to be in quiet streets near parks -->
-			<select value="1.2" t="cycleway"       v="shared_lane"/>     <!-- Sharrows -->
-			<select value="1.2" t="cycleway:left"  v="shared_lane"/>
-			<select value="1.2" t="cycleway:right" v="shared_lane"/>
-			<select value="1.2" t="cycleway"       v="shared"/>          <!-- Obsolete tag for sharrows -->
-
-			<!-- Bike lanes, protected or not, typically happen next to busy roads,
-				 which makes them unpleasant and dangerous at intersections. -->
-
-			<!-- Unprotected bike lanes -->
-			<select value="0.8" t="cycleway"       v="opposite"/>        <!-- Unprotected contraflow lane -->
-			<select value="0.8" t="cycleway:both"  v="opposite"/>
-			<select value="0.8" t="cycleway:left"  v="opposite"/>
-			<select value="0.8" t="cycleway:right" v="opposite"/>
-
-			<select value="0.8" t="cycleway"       v="opposite_share_busway"/>
-			<select value="0.8" t="cycleway"       v="share_busway"/>    <!-- Shared with buses: not great -->
-
-			<select value="0.8" t="cycleway"       v="lane"/>            <!-- Unprotected bike lane -->
-			<select value="0.8" t="cycleway:both"  v="lane"/>
-			<select value="0.8" t="cycleway:left"  v="lane"/>
-			<select value="0.8" t="cycleway:right" v="lane"/>
-
-			<!-- Upgrade multiuse pathways after having dealt with bike lanes,
-				 because all bike lanes are highway=cycleway -->
-			<select value="3.0" t="bicycle"        v="designated"/>
-			<select value="3.0" t="highway"        v="cycleway"/>
-			<select value="3.0" t="segregated"/>
-
-			<!-- Local Cycling Network Routes at are a weak signal that the road is not terrible -->
-			<select value="1.3" t="lcn"            v="yes"/>            <!-- Designated Local Cycling Network route -->
-			<select value="1.3" t="lcn"            v="proposed"/>       <!-- Proposed Local Cycling Network route -->
-
-			<!-- Downgrade medium-high speed roads that don't have protected bike lanes -->
-			<select value="0.3" t="maxspeed"       v="50"/>
-			<select value="0.3" t="lanes"          v="5"/>
-			<select value="0.4" t="lanes"          v="4"/>
-			<select value="0.7" t="lanes"          v="3"/>
-
-			<!-- Roads manually classified as good for cycling -->
-			<select value="1.4" t="class:bicycle"  v="3"/>              <!-- Somebody tagged this as a great  cycling route -->
-			<select value="1.3" t="class:bicycle"  v="2"/>              <!-- Somebody tagged this as a good   cycling route -->
-			<select value="1.2" t="class:bicycle"  v="1"/>              <!-- Somebody tagged this as a decent cycling route -->
-
-			<!-- Roads with lane markings are systematically bad, even when they disallow HGV or are tagged as LCNs -->
-			<select value="0.6" t="lane_markings" v="yes"/>
-			<select value="1.1" t="hgv"            v="no"/>             <!-- Heavy Goods Vehicles (i.e. trucks) disallowed -->
-
-			<!-- Now that we have addressed all cycleways and bike lanes, only streets and paths are left. -->
-
-			<!-- Ramps are okay -->
-			<select value="0.8" t="ramp:bicycle"   v="yes"/>
-			<select value="0.8" t="ramp:bicycle"   v="automatic"/>
-			<select value="0.8" t="ramp:stroller"  v="yes"/>
-			<select value="0.8" t="ramp:wheelchair" v="yes"/>
-			<select value="0.8" t="ramp"           v="separate"/>
-
-			<!-- We set residential streets as 1.0 to act as a yardstick -->
-			<select value="1.2" t="motor_vehicle"  v="destination"/>    <!-- Streets where through traffic is disallowed are nice -->
-			<select value="0.8" t="highway"        v="service"/>
-			<select value="1.0" t="highway"        v="residential"/>    <!-- Our (arbitrary) yardstick -->
-			<select value="0.8" t="highway"        v="unclassified"/>
-			<select value="0.8" t="lanes"          v="2"/>
-			<select value="0.2" t="highway"        v="tertiary"/>
-			<select value="0.8" t="service"        v="parking_aisle"/>
-			<select value="0.9" t="smoothness"     v="bad"/>
-			<select value="0.7" t="smoothness"     v="very_bad"/>
-
-			<!-- Downgrade indoor footpaths -->
-			<select value="0.3" t="indoor"         v="yes"/>
-			<select value="0.5" t="tunnel"         v="yes"/>
-
-			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
-			<select value="2.0" t="surface"        v="asphalt"/>
-
-			<!-- After dealing with asphalt "sidewalks", discourage the algorithm from riding on sidewalks next to busy roads -->
-			<select value="0.3"  t="footway"       v="sidewalk"/>
-			<select value="0.7" t="footway"        v="crossing"/>
-
-			<!-- Significantly upgrade paths and foot paths.
-				 These are sometimes multiuse paths with incorrect labels,
-				 and in any case they tend to be inside nice parks, away from cars -->
-			<select value="2.0" t="highway"        v="path"/>
-			<select value="2.0" t="leisure"        v="track"/>
-			<select value="1.6" t="highway"        v="footway"/>
-			<select value="1.6" t="surface"        v="paving_stones"/>
-			<select value="2.0" t="osmand_highway_integrity_brouting" v="0"/>
-			<select value="2.0" t="osmand_highway_integrity_brouting" v="1"/>
-
-			<!-- Discourage riding private ways and places flagged as bicycle=no -->
-			<select value="0.7" t="bicycle"        v="private"/>
-			<select value="0.7" t="access"         v="private"/>
-			<select value="0.5" t="access"         v="no"/>
-
-			<!-- Discourage places not meant for bicycles, although these are often poorly tagged -->
-			<select value="0.9" t="bicycle"        v="dismount"/>
-			<select value="0.7" t="bicycle"        v="no"/>
-
-			<!-- Neutral priority for anything else -->
-			<select value="0.9"/>
-		</way>
-
-		<!-- Penalty displayed to the user but NOT used by the routing algorithm -->
-		<point attribute="obstacle_time">
-			<!-- Raised curbs in all their forms are not fun. Other types of curbs are fine -->
-			<select value="10" t="kerb" v="raised"/>
-			<select value="10" t="kerb" v="yes"/>
-			<select value="10" t="kerb" v="normal"/>
-
-			<!-- Cycle gates and similar barriers slow us down -->
-			<select value="15"   t="barrier" v="cycle_barrier"/>
-			<select value="15"  t="barrier" v="gate"/>
-			<select value="20"  t="barrier" v="lift_gate"/>
-			<select value="20"  t="barrier" v="swing_gate"/>
-			<select value="20"  t="barrier" v="log"/>
-
-			<select value="15" t="highway"  v="traffic_signals"/>
-			<select value="15" t="crossing" v="traffic_signals"/>
-			<select value="5" t="crossing"  v="unmarked"/>
-			<select value="5"  t="crossing" v="uncontrolled"/>
-
-			<select value="5" t="highway" v="stop"/>
-			<select value="5"  t="highway" v="give_way"/>
-
-			<select value="30" t="ford"/>
-			<select value="15" t="railway" v="crossing"/>
-			<select value="15" t="railway" v="level_crossing"/>
-			<select value="15" t="railway" v="tram_level_crossing"/>
-			<select value="15" t="railway" v="subway_entrance"/>
-		</point>
-
-		<!-- Penalty used by the routing algorithm but NOT displayed to the user -->
-		<point attribute="obstacle">
-
-			<!-- Points where crossing is not possible. -->
-			<!-- <select value="-1" t="vehicle" v="no"/> -->
-			<select value="-1" t="barrier"        v="full-height_turnstile"/>
-			<select value="-1" t="barrier"        v="spikes"/>
-			<select value="-1" t="barrier"        v="stile"/>
-			<select value="-1" t="barrier"        v="turnstile"/>
-			<select value="-1" t="barrier"        v="bar"/>
-			<select value="-1" t="barrier"        v="barrier_board"/>
-			<select value="-1" t="barrier"        v="jersey_barrier"/>
-			<select value="-1" t="class:bicycle"  v="-3"/>
-
-			<!-- Most gates are not fully tagged and are actually open, including many bicycle barriers -->
-			<if param="allow_access_no">
-				<select value="-1" t="access"  v="no"/>
-			</if>
-			<select value="-1" t="locked"  v="yes"/>
-
-			<!-- Raised curbs in all their forms are not fun. Other types of curbs are fine -->
-			<select value="10" t="kerb" v="raised"/>
-			<select value="10" t="kerb" v="yes"/>
-			<select value="10" t="kerb" v="normal"/>
-
-			<!-- Cycle gates and similar barriers slow us down -->
-			<select value="5"   t="barrier" v="cycle_barrier"/>
-			<select value="5"   t="barrier" v="gate"/>
-			<select value="10"  t="barrier" v="lift_gate"/>
-			<select value="10"  t="barrier" v="swing_gate"/>
-
-			<!-- Note an unresolved issue: The triple counting of traffic lights at main
-			 junctions. This can hopefully be resolved within map rendering.
-			 Any combination of values that we put here (into the routing.xml)
-			 leads to routing errors. The following is only a compromise to minimize
-			 those errors.
-
-			 In maps, crossing=island is often combined with either two nodes
-			 "crossing=unmarked" or two nodes "crossing=traffic_signals".
-			 So, often you get triple counting here as well. And the crossing
-			 of a main road very often cannot get a penalty at all: Often,
-			 a crossing is not marked as a crossing and this makes it impossible
-			 to apply any penalty. So it would make no sense to just apply a high
-			 penalty on some cases. -->
-
-			<!-- We actually prefer crossings with traffic lights, as they are safer,
-			 so we mark them as having zero overhead, while other types of crossings
-			 introduce a slight delay -->
-
-			<select value="0" t="crossing" v="traffic_signals"/>
-			<select value="0" t="crossing" v="island;traffic_signals"/>
-			<select value="0" t="highway" v="traffic_signals"/>
-			<select value="30" t="direction" v="forward"/>     <!-- Typically used with highway="stop" -->
-			<select value="30" t="direction" v="backward"/>    <!-- Typically used with highway="stop" -->
-
-			<!-- Ignore bicycle=no on highway=crossing -->
-			<select value="0" t="highway" v="crossing"/>
-			<select value="-1" t="bicycle" v="no"/>
-
-			<!-- Generic filters to avoid going through places where vehicles and bikes in particular are disallowed -->
-			<select value="0"  t="bicycle" v="yes"/>
-			<select value="0"  t="bicycle" v="permissive"/>
-			<select value="0"  t="bicycle" v="designated"/>
-			<select value="0"  t="bicycle" v="official"/>
-
-			<select value="0" t="vehicle" v="agricultural"/>
-			<select value="0" t="vehicle" v="forestry"/>
-			<select value="0"  t="vehicle" v="yes"/>
-			<select value="0"  t="vehicle" v="permissive"/>
-			<select value="0"  t="vehicle" v="designated"/>
-
-			<!-- These types of barriers are navigable, but they slow us down -->
-			<select value="5" t="highway" v="stop"/> <!-- All-way stops, since "forward" and "backward" stop signs are captured above -->
-			<select value="10" t="barrier" v="block"/>
-			<select value="15"  t="highway" v="steps"/>
-			<select value="15"  t="bicycle" v="dismount"/>
-			<select value="20" t="barrier" v="cattle_grid"/>
-			<select value="20" t="barrier" v="chain"/>
-			<select value="20" t="barrier" v="rope"/>
-			<select value="20" t="ford" v="yes"/>
-			<select value="300" t="amenity" v="ferry_terminal"/>
-		</point>
-
-		<way attribute="penalty_transition">
-			<!-- We don't penalize transitions because:
-					 A) It makes the A* search heuristic work worse, and at the same time,
-					 B) The penalty is applied symmetrically regardless of whether you transition from A to B, or from B to A,
-						which means that these penalties can't be used to decrease the likelyhood of going from small streets to big busy roads,
-						without at the same time also penalizing equally moving from big busy roads to small streets.
-			-->
-			<select value="0"/>
-		</way>
 	</routingProfile>
 
 </osmand_routing_config>
