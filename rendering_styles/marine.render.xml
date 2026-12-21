@@ -3107,7 +3107,10 @@
 				<case additional="seamark:small_craft_facility:category=visitors_mooring" icon="seamark_small_craft_facility_visitors_mooring" icon_shift_py="-0.5"/>
 			</switch>
 
-			<case minzoom="16" tag="leisure" value="slipway" icon="seamark_small_craft_facility_slipway" shield="seamark_small_craft_facility_shield"/>
+			<switch minzoom="16" icon="seamark_small_craft_facility_slipway" shield="seamark_small_craft_facility_shield">
+				<case tag="leisure" value="slipway"/>
+				<case tag="osmand_leisure" value="slipway"/>
+			</switch>
 
 			<case minzoom="12" tag="seamark:type" value="production_area" iconVisibleSize="32" intersectionSizeFactor="0.5">
 				<case additional="seamark:production_area:category=wind_farm" icon="seamark_landmark_windmotor" icon_shift_py="-0.5"/>
@@ -3288,6 +3291,10 @@
 			<case minzoom="14" tag="waterway" value="waterfall" icon="seamark_waterfall" shield="seamark_waterfall_shield" iconVisibleSize="25" intersectionSizeFactor="0.7"/>
 
 			<case minzoom="15" tag="seamark:type" value="rescue_station" icon="seamark_rescue_station"/>
+
+			<case minzoom="17" tag="emergency" value="life_ring" icon="seamark_life_ring">
+				<apply_if nightMode="true" icon="seamark_life_ring_night"/>
+			</case>
 
 			<case minzoom="15" tag="seamark:type" value="turning_basin" icon="seamark_notice_information_turningarea" icon__1="seamark_notice_information_bg" shield="seamark_restriction_shield"/>
 
