@@ -1,0 +1,490 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osm version="0.6" generator="sentinel_trail_crossing_test">
+  <bounds minlat="43.7625" minlon="-79.5040" maxlat="43.7655" maxlon="-79.4990" />
+  <node id="13191921340" lat="43.7661379" lon="-79.4947725" version="1" />
+  <node id="13085569700" lat="43.7661238" lon="-79.4948546" version="1" />
+  <node id="1756726815" lat="43.7660249" lon="-79.4953047" version="1" />
+  <node id="1756726814" lat="43.7655966" lon="-79.4972236" version="1" />
+  <node id="1756726813" lat="43.7653898" lon="-79.4976768" version="1" />
+  <node id="1756726811" lat="43.7653264" lon="-79.4977678" version="1" />
+  <node id="11165385609" lat="43.7653007" lon="-79.4977899" version="1" />
+  <node id="11165385610" lat="43.7652465" lon="-79.4978104" version="1" />
+  <node id="1756726810" lat="43.7651835" lon="-79.4978436" version="1" />
+  <node id="11165379099" lat="43.7651388" lon="-79.4979163" version="1" />
+  <node id="1756726808" lat="43.7650874" lon="-79.4981278" version="1" />
+  <node id="11165379102" lat="43.7650087" lon="-79.4984373" version="1" />
+  <node id="11165385612" lat="43.7649539" lon="-79.4986523" version="1" />
+  <node id="11165385608" lat="43.7648099" lon="-79.4992016" version="1" />
+  <node id="1756726804" lat="43.7647815" lon="-79.4993367" version="1" />
+  <node id="1756726802" lat="43.7647764" lon="-79.4994473" version="1" />
+  <node id="11165385632" lat="43.7648210" lon="-79.4996452" version="1" />
+  <node id="13085619802" lat="43.7648458" lon="-79.4997603" version="1" />
+  <node id="13085619801" lat="43.7648490" lon="-79.4998162" version="1" />
+  <node id="1756726803" lat="43.7648453" lon="-79.4998546" version="1" />
+  <node id="1756726798" lat="43.7646711" lon="-79.5006751" version="1" />
+  <node id="13256062357" lat="43.7646466" lon="-79.5008253" version="1">
+    <tag k="barrier" v="bollard" />
+    <tag k="bollard" v="fixed" />
+  </node>
+  <node id="11165385646" lat="43.7646609" lon="-79.5008813" version="1" />
+  <node id="11165385647" lat="43.7647306" lon="-79.5010047" version="1" />
+  <node id="1756726801" lat="43.7647331" lon="-79.5010790" version="1" />
+  <node id="1756726800" lat="43.7647067" lon="-79.5011799" version="1">
+    <tag k="bicycle" v="yes" />
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="dots" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="1756726799" lat="43.7646703" lon="-79.5013330" version="1">
+    <tag k="bicycle" v="yes" />
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="dots" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="1756726797" lat="43.7646487" lon="-79.5014235" version="1" />
+  <node id="1756726796" lat="43.7646147" lon="-79.5014861" version="1" />
+  <node id="1756327564" lat="43.7645099" lon="-79.5015364" version="1">
+    <tag k="barrier" v="bollard" />
+  </node>
+  <node id="1756726795" lat="43.7643503" lon="-79.5015989" version="1" />
+  <node id="4175149563" lat="43.7642259" lon="-79.5016859" version="1" />
+  <node id="1756726794" lat="43.7641247" lon="-79.5018187" version="1" />
+  <node id="1756726792" lat="43.7641014" lon="-79.5018719" version="1" />
+  <node id="1756726789" lat="43.7640747" lon="-79.5019869" version="1" />
+  <node id="1756726793" lat="43.7640895" lon="-79.5024163" version="1" />
+  <node id="11372314086" lat="43.7640880" lon="-79.5024608" version="1" />
+  <node id="1756726791" lat="43.7640788" lon="-79.5027241" version="1" />
+  <node id="11372314078" lat="43.7640783" lon="-79.5032292" version="1" />
+  <node id="1756726790" lat="43.7640685" lon="-79.5033361" version="1" />
+  <node id="4175149562" lat="43.7640405" lon="-79.5034821" version="1" />
+  <node id="11372314112" lat="43.7640314" lon="-79.5035259" version="1" />
+  <node id="1756726788" lat="43.7639897" lon="-79.5037280" version="1" />
+  <node id="1756726787" lat="43.7639292" lon="-79.5039989" version="1" />
+  <node id="4175149561" lat="43.7639057" lon="-79.5040734" version="1" />
+  <node id="1756726786" lat="43.7638178" lon="-79.5042184" version="1" />
+  <node id="1756726785" lat="43.7635269" lon="-79.5045705" version="1" />
+  <node id="2384477944" lat="43.7632135" lon="-79.5049939" version="1" />
+  <node id="1756726784" lat="43.7631548" lon="-79.5051449" version="1" />
+  <node id="1756726782" lat="43.7631321" lon="-79.5053232" version="1" />
+  <node id="4175149559" lat="43.7631203" lon="-79.5056101" version="1" />
+  <node id="1756726783" lat="43.7630905" lon="-79.5058495" version="1" />
+  <node id="4175149558" lat="43.7628355" lon="-79.5068050" version="1" />
+  <node id="11372314102" lat="43.7627891" lon="-79.5070072" version="1" />
+  <node id="1756726781" lat="43.7626050" lon="-79.5078102" version="1" />
+  <node id="4175149557" lat="43.7625567" lon="-79.5079059" version="1" />
+  <node id="1756726780" lat="43.7624731" lon="-79.5079686" version="1" />
+  <node id="4175149556" lat="43.7624017" lon="-79.5079967" version="1" />
+  <node id="1756726779" lat="43.7623214" lon="-79.5080065" version="1" />
+  <node id="9095925944" lat="43.7622072" lon="-79.5080073" version="1" />
+  <node id="1756726778" lat="43.7620870" lon="-79.5080235" version="1" />
+  <node id="502790694" lat="43.7619429" lon="-79.5081031" version="1" />
+  <node id="11576312924" lat="43.7609286" lon="-79.4999524" version="1" />
+  <node id="60360154" lat="43.7609888" lon="-79.4999261" version="1" />
+  <node id="13186788547" lat="43.7610556" lon="-79.4999384" version="1">
+    <tag k="railway" v="level_crossing" />
+  </node>
+  <node id="13186409224" lat="43.7610894" lon="-79.4999453" version="1">
+    <tag k="railway" v="level_crossing" />
+  </node>
+  <node id="11576312929" lat="43.7611518" lon="-79.4999605" version="1" />
+  <node id="809265798" lat="43.7612408" lon="-79.4999961" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="ladder" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="60360157" lat="43.7613413" lon="-79.5000364" version="1" />
+  <node id="9139902509" lat="43.7620090" lon="-79.5003049" version="1" />
+  <node id="410798672" lat="43.7620885" lon="-79.5003405" version="1" />
+  <node id="60360159" lat="43.7622631" lon="-79.5004096" version="1" />
+  <node id="373128968" lat="43.7623669" lon="-79.5004507" version="1">
+    <tag k="crossing" v="marked" />
+    <tag k="crossing:light" v="yes" />
+    <tag k="crossing:markings" v="ladder" />
+    <tag k="crossing:signals" v="no" />
+    <tag k="flashing_lights" v="button" />
+    <tag k="highway" v="crossing" />
+    <tag k="tactile_paving" v="no" />
+  </node>
+  <node id="60360162" lat="43.7633722" lon="-79.5007382" version="1" />
+  <node id="10845508552" lat="43.7647366" lon="-79.5011890" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="ladder" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="60360164" lat="43.7647966" lon="-79.5012087" version="1">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="60360166" lat="43.7649008" lon="-79.5012284" version="1">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="10845498589" lat="43.7649762" lon="-79.5012492" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="lines" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="60360169" lat="43.7651084" lon="-79.5012884" version="1" />
+  <node id="4124770391" lat="43.7651638" lon="-79.5013684" version="1" />
+  <node id="60360206" lat="43.7650944" lon="-79.5014143" version="1" />
+  <node id="10845498590" lat="43.7649478" lon="-79.5013801" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="lines" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="60360208" lat="43.7648771" lon="-79.5013667" version="1">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="60360209" lat="43.7647667" lon="-79.5013531" version="1">
+    <tag k="highway" v="traffic_signals" />
+  </node>
+  <node id="10845508553" lat="43.7646961" lon="-79.5013439" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="ladder" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="1756326747" lat="43.7638910" lon="-79.5010743" version="1" />
+  <node id="60360210" lat="43.7633412" lon="-79.5008811" version="1" />
+  <node id="373131132" lat="43.7650837" lon="-79.5002928" version="1" />
+  <node id="809275071" lat="43.7649255" lon="-79.5011199" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="lines" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="809275032" lat="43.7648536" lon="-79.5014936" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="lines" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="686065611" lat="43.7647725" lon="-79.5018643" version="1" />
+  <node id="373130137" lat="43.7645833" lon="-79.5025793" version="1" />
+  <node id="60407140" lat="43.7643722" lon="-79.5034090" version="1" />
+  <node id="60407139" lat="43.7645109" lon="-79.5025516" version="1" />
+  <node id="10845508551" lat="43.7647447" lon="-79.5014705" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="lines" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="809275036" lat="43.7648211" lon="-79.5010987" version="1">
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="lines" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="highway" v="crossing" />
+  </node>
+  <node id="13904873324" lat="43.7649925" lon="-79.5002989" version="1" />
+  <way id="164011353" version="1">
+    <nd ref="13191921340" />
+    <nd ref="13085569700" />
+    <nd ref="1756726815" />
+    <nd ref="1756726814" />
+    <nd ref="1756726813" />
+    <nd ref="1756726811" />
+    <nd ref="11165385609" />
+    <nd ref="11165385610" />
+    <nd ref="1756726810" />
+    <nd ref="11165379099" />
+    <nd ref="1756726808" />
+    <nd ref="11165379102" />
+    <nd ref="11165385612" />
+    <nd ref="11165385608" />
+    <nd ref="1756726804" />
+    <nd ref="1756726802" />
+    <nd ref="11165385632" />
+    <nd ref="13085619802" />
+    <nd ref="13085619801" />
+    <nd ref="1756726803" />
+    <nd ref="1756726798" />
+    <nd ref="13256062357" />
+    <nd ref="11165385646" />
+    <nd ref="11165385647" />
+    <nd ref="1756726801" />
+    <tag k="bicycle" v="designated" />
+    <tag k="foot" v="designated" />
+    <tag k="highway" v="cycleway" />
+    <tag k="lcn_ref" v="44" />
+    <tag k="name" v="Finch Corridor Recreation Trail" />
+    <tag k="segregated" v="no" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="1179801839" version="1">
+    <nd ref="1756726801" />
+    <nd ref="1756726800" />
+    <nd ref="1756726799" />
+    <nd ref="1756726797" />
+    <tag k="bicycle" v="designated" />
+    <tag k="crossing" v="traffic_signals" />
+    <tag k="crossing:markings" v="dots" />
+    <tag k="crossing:signals" v="yes" />
+    <tag k="cycleway" v="crossing" />
+    <tag k="foot" v="no" />
+    <tag k="highway" v="cycleway" />
+    <tag k="lcn_ref" v="44" />
+    <tag k="lit" v="no" />
+    <tag k="name" v="Finch Hydro Corridor Recreational Trail" />
+    <tag k="oneway" v="no" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="285569850" version="1">
+    <nd ref="1756726797" />
+    <nd ref="1756726796" />
+    <nd ref="1756327564" />
+    <nd ref="1756726795" />
+    <nd ref="4175149563" />
+    <nd ref="1756726794" />
+    <nd ref="1756726792" />
+    <nd ref="1756726789" />
+    <nd ref="1756726793" />
+    <nd ref="11372314086" />
+    <nd ref="1756726791" />
+    <nd ref="11372314078" />
+    <nd ref="1756726790" />
+    <nd ref="4175149562" />
+    <nd ref="11372314112" />
+    <nd ref="1756726788" />
+    <nd ref="1756726787" />
+    <nd ref="4175149561" />
+    <nd ref="1756726786" />
+    <nd ref="1756726785" />
+    <nd ref="2384477944" />
+    <nd ref="1756726784" />
+    <nd ref="1756726782" />
+    <nd ref="4175149559" />
+    <nd ref="1756726783" />
+    <nd ref="4175149558" />
+    <nd ref="11372314102" />
+    <nd ref="1756726781" />
+    <nd ref="4175149557" />
+    <nd ref="1756726780" />
+    <nd ref="4175149556" />
+    <nd ref="1756726779" />
+    <nd ref="9095925944" />
+    <nd ref="1756726778" />
+    <nd ref="502790694" />
+    <tag k="bicycle" v="designated" />
+    <tag k="foot" v="designated" />
+    <tag k="highway" v="cycleway" />
+    <tag k="lcn_ref" v="44" />
+    <tag k="lit" v="no" />
+    <tag k="name" v="Finch Hydro Corridor Recreational Trail" />
+    <tag k="oneway" v="no" />
+    <tag k="segregated" v="no" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="8068383" version="1">
+    <nd ref="11576312924" />
+    <nd ref="60360154" />
+    <nd ref="13186788547" />
+    <nd ref="13186409224" />
+    <nd ref="11576312929" />
+    <nd ref="809265798" />
+    <nd ref="60360157" />
+    <nd ref="9139902509" />
+    <nd ref="410798672" />
+    <nd ref="60360159" />
+    <nd ref="373128968" />
+    <nd ref="60360162" />
+    <nd ref="1756726800" />
+    <nd ref="10845508552" />
+    <nd ref="60360164" />
+    <tag k="bicycle" v="designated" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="hgv" v="no" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lcn" v="yes" />
+    <tag k="lit" v="yes" />
+    <tag k="maxspeed" v="50" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="33073980" version="1">
+    <nd ref="60360164" />
+    <nd ref="60360166" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="highway" v="tertiary" />
+    <tag k="lcn" v="yes" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="416812650" version="1">
+    <nd ref="60360166" />
+    <nd ref="10845498589" />
+    <nd ref="60360169" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="hgv" v="no" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="lcn" v="yes" />
+    <tag k="maxspeed" v="40" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="416812652" version="1">
+    <nd ref="4124770391" />
+    <nd ref="60360206" />
+    <nd ref="10845498590" />
+    <nd ref="60360208" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="hgv" v="no" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="3" />
+    <tag k="lcn" v="yes" />
+    <tag k="maxspeed" v="40" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+    <tag k="turn:lanes" v="left||" />
+  </way>
+  <way id="33073983" version="1">
+    <nd ref="60360208" />
+    <nd ref="60360209" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="highway" v="tertiary" />
+    <tag k="lcn" v="yes" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="488576822" version="1">
+    <nd ref="60360209" />
+    <nd ref="10845508553" />
+    <nd ref="1756726799" />
+    <nd ref="1756326747" />
+    <tag k="bicycle" v="designated" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="hgv" v="no" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lcn" v="yes" />
+    <tag k="maxspeed" v="50" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="488576821" version="1">
+    <nd ref="1756326747" />
+    <nd ref="60360210" />
+    <tag k="bicycle" v="designated" />
+    <tag k="cycleway:left" v="no" />
+    <tag k="cycleway:right" v="lane" />
+    <tag k="description" v="Suggested cycling route on the City of Toronto Cycling Map, which is open data and a confirmed OSM data source." />
+    <tag k="hgv" v="no" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="3" />
+    <tag k="lcn" v="yes" />
+    <tag k="maxspeed" v="50" />
+    <tag k="name" v="Sentinel Road" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+    <tag k="turn:lanes" v="left||" />
+  </way>
+  <way id="416812484" version="1">
+    <nd ref="373131132" />
+    <nd ref="809275071" />
+    <nd ref="60360166" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="3" />
+    <tag k="name" v="Murray Ross Parkway" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+    <tag k="turn:lanes" v="left||" />
+  </way>
+  <way id="416812476" version="1">
+    <nd ref="60360166" />
+    <nd ref="60360208" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="1" />
+    <tag k="name" v="Murray Ross Parkway" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="416812488" version="1">
+    <nd ref="60360208" />
+    <nd ref="809275032" />
+    <nd ref="686065611" />
+    <nd ref="373130137" />
+    <nd ref="60407140" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="2" />
+    <tag k="name" v="Murray Ross Parkway" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="416812478" version="1">
+    <nd ref="60407139" />
+    <nd ref="10845508551" />
+    <nd ref="60360209" />
+    <tag k="highway" v="residential" />
+    <tag k="lanes" v="3" />
+    <tag k="name" v="Murray Ross Parkway" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+    <tag k="turn:lanes" v="left||" />
+  </way>
+  <way id="1119507751" version="1">
+    <nd ref="60360209" />
+    <nd ref="60360164" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="name" v="Murray Ross Parkway" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+  <way id="33073954" version="1">
+    <nd ref="60360164" />
+    <nd ref="809275036" />
+    <nd ref="13904873324" />
+    <tag k="highway" v="tertiary" />
+    <tag k="lanes" v="2" />
+    <tag k="name" v="Murray Ross Parkway" />
+    <tag k="oneway" v="yes" />
+    <tag k="sidewalk:left" v="no" />
+    <tag k="sidewalk:right" v="separate" />
+    <tag k="surface" v="asphalt" />
+  </way>
+</osm>
