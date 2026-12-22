@@ -1253,7 +1253,7 @@
 		</point>
 	</routingProfile>
 
-	<routingProfile name="bicycle" baseProfile="bicycle" restrictionsAware="true" minSpeed="5" defaultSpeed="15" maxSpeed="20" sharpTurn="10" slightTurn="6" followSpeedLimitations="false" onewayAware="true" heuristicCoefficient="1.4">
+	<routingProfile name="bicycle" baseProfile="bicycle" restrictionsAware="true" minSpeed="5" defaultSpeed="15" maxSpeed="20" sharpTurn="30" slightTurn="20" followSpeedLimitations="false" onewayAware="true" heuristicCoefficient="1.4">
 	    <attribute name="penaltyForReverseDirection" value="60" /> <!-- bike: ~ 1 minute to turn back -->
 		<attribute name="conflictExemptHighways" value="footway,cycleway,path,pedestrian,steps,bridleway" />
 
@@ -1660,22 +1660,22 @@
 			<select value="0.3" t="indoor"         v="yes"/>
 			<select value="0.5" t="tunnel"         v="yes"/>
 
-			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
-			<select value="2.0" t="surface"        v="asphalt"/>
-
-			<!-- After dealing with asphalt "sidewalks", discourage the algorithm from riding on sidewalks next to busy roads -->
+			<!-- Discourage riding on sidewalks and crossings next to busy roads, even when paved -->
 			<select value="0.3"  t="footway"       v="sidewalk"/>
 			<select value="0.7" t="footway"        v="crossing"/>
 
-			<!-- Significantly upgrade paths and foot paths.
+			<!-- Slightly prefer paths and foot paths without letting them dominate road routing.
 				 These are sometimes multiuse paths with incorrect labels,
 				 and in any case they tend to be inside nice parks, away from cars -->
-			<select value="2.0" t="highway"        v="path"/>
-			<select value="2.0" t="leisure"        v="track"/>
-			<select value="1.6" t="highway"        v="footway"/>
-			<select value="1.6" t="surface"        v="paving_stones"/>
-			<select value="2.0" t="osmand_highway_integrity_brouting" v="0"/>
-			<select value="2.0" t="osmand_highway_integrity_brouting" v="1"/>
+			<select value="0.9" t="highway"        v="path"/>
+			<select value="0.9" t="leisure"        v="track"/>
+			<select value="0.7" t="highway"        v="footway"/>
+			<select value="1.0" t="surface"        v="paving_stones"/>
+			<select value="1.0" t="osmand_highway_integrity_brouting" v="0"/>
+			<select value="1.0" t="osmand_highway_integrity_brouting" v="1"/>
+
+			<!-- Asphalt is generally good to ride on; apply a mild upgrade to remaining ways -->
+			<select value="1.1" t="surface"        v="asphalt"/>
 
 			<!-- Discourage riding private ways and places flagged as bicycle=no -->
 			<select value="0.7" t="bicycle"        v="private"/>
