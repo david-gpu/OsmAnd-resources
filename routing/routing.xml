@@ -1580,7 +1580,7 @@
 			<select value="0.8" t="bicycle"        v="dismount"/>
 
 			<!-- Traffic calming measures, lack of heavy vehicles, and slow speeds are all great signs -->
-			<select value="1.4" t="traffic_calming"/>
+			<select value="1.2" t="traffic_calming"/>
 			<select value="1.2" t="lane_markings"  v="no"/>
 			<select value="1.2" t="maxspeed"       v="20"/>
 			<select value="1.2" t="maxspeed"       v="30"/>
@@ -1613,13 +1613,13 @@
 
 			<!-- Upgrade multiuse pathways after having dealt with bike lanes,
 				 because all bike lanes are highway=cycleway -->
-			<select value="3.0" t="bicycle"        v="designated"/>
-			<select value="3.0" t="highway"        v="cycleway"/>
-			<select value="3.0" t="segregated"/>
+			<select value="1.2" t="bicycle"        v="designated"/>
+			<select value="1.2" t="highway"        v="cycleway"/>
+			<select value="1.2" t="segregated"/>
 
 			<!-- Local Cycling Network Routes at are a weak signal that the road is not terrible -->
-			<select value="1.3" t="lcn"            v="yes"/>            <!-- Designated Local Cycling Network route -->
-			<select value="1.3" t="lcn"            v="proposed"/>       <!-- Proposed Local Cycling Network route -->
+			<select value="1.1" t="lcn"            v="yes"/>            <!-- Designated Local Cycling Network route -->
+			<select value="1.1" t="lcn"            v="proposed"/>       <!-- Proposed Local Cycling Network route -->
 
 			<!-- Downgrade medium-high speed roads that don't have protected bike lanes -->
 			<select value="0.3" t="maxspeed"       v="50"/>
@@ -1631,9 +1631,10 @@
 			<select value="1.4" t="class:bicycle"  v="3"/>              <!-- Somebody tagged this as a great  cycling route -->
 			<select value="1.3" t="class:bicycle"  v="2"/>              <!-- Somebody tagged this as a good   cycling route -->
 			<select value="1.2" t="class:bicycle"  v="1"/>              <!-- Somebody tagged this as a decent cycling route -->
+			<select value="1.0" t="class:bicycle"  v="0"/>              <!-- Somebody tagged this as a fair   cycling route -->
 
 			<!-- Roads with lane markings are systematically bad, even when they disallow HGV or are tagged as LCNs -->
-			<select value="0.6" t="lane_markings" v="yes"/>
+			<select value="0.6" t="lane_markings"  v="yes"/>
 			<select value="1.1" t="hgv"            v="no"/>             <!-- Heavy Goods Vehicles (i.e. trucks) disallowed -->
 
 			<!-- Now that we have addressed all cycleways and bike lanes, only streets and paths are left. -->
@@ -1664,7 +1665,7 @@
 			<select value="0.7" t="footway"        v="crossing"/>
 
 			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
-			<select value="1.5" t="surface"        v="asphalt"/>
+			<select value="1.2" t="surface"        v="asphalt"/>
 
 			<!-- After dealing with asphalt "sidewalks", discourage the algorithm from riding on sidewalks next to busy roads -->
 			<select value="0.3"  t="footway"       v="sidewalk"/>
@@ -1672,10 +1673,10 @@
 			<!-- Significantly upgrade paths and foot paths.
 				 These are sometimes multiuse paths with incorrect labels,
 				 and in any case they tend to be inside nice parks, away from cars -->
-			<select value="1.5" t="highway"        v="path"/>
-			<select value="1.5" t="leisure"        v="track"/>
-			<select value="1.3" t="highway"        v="footway"/>
-			<select value="1.2" t="surface"        v="paving_stones"/>
+			<select value="1.2" t="highway"        v="path"/>
+			<select value="1.2" t="leisure"        v="track"/>
+			<select value="1.2" t="highway"        v="footway"/>
+			<select value="1.0" t="surface"        v="paving_stones"/>
 			<select value="2.0" t="osmand_highway_integrity_brouting" v="0"/>
 			<select value="2.0" t="osmand_highway_integrity_brouting" v="1"/>
 
