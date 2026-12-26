@@ -1534,22 +1534,22 @@
 			<select value="0.3" t="class:bicycle"  v="-1"/>
 
 			<!-- Protected bike lanes are almost invariably next to busy roads -->
-			<select value="1.3" t="cycleway"       v="track"/>           <!-- Protected bike lane -->
-			<select value="1.3" t="cycleway:both"  v="track"/>
-			<select value="1.3" t="cycleway:left"  v="track"/>
-			<select value="1.3" t="cycleway:right" v="track"/>
-			<select value="1.3" t="cycleway"       v="opposite_track"/>  <!-- Protected contraflow lane -->
-			<select value="1.3" t="cycleway:both"  v="opposite_track"/>
-			<select value="1.3" t="cycleway:left"  v="opposite_track"/>
-			<select value="1.3" t="cycleway:right" v="opposite_track"/>
+			<select value="0.9" t="cycleway"       v="track"/>           <!-- Protected bike lane -->
+			<select value="0.9" t="cycleway:both"  v="track"/>
+			<select value="0.9" t="cycleway:left"  v="track"/>
+			<select value="0.9" t="cycleway:right" v="track"/>
+			<select value="0.9" t="cycleway"       v="opposite_track"/>  <!-- Protected contraflow lane -->
+			<select value="0.9" t="cycleway:both"  v="opposite_track"/>
+			<select value="0.9" t="cycleway:left"  v="opposite_track"/>
+			<select value="0.9" t="cycleway:right" v="opposite_track"/>
 
 			<!-- Downgrade fast or wide roads, even if they have bike lanes, because they are scary regardless -->
-			<select value="0.1" t="highway"        v="primary"/>
-			<select value="0.1" t="highway"        v="primary_link"/>
-			<select value="0.1" t="highway"        v="secondary"/>
-			<select value="0.1" t="highway"        v="secondary_link"/>
-			<select value="0.2" t="maxspeed"       v="60"/>
-			<select value="0.1" t="lanes"          v="6"/>
+			<select value="0.05" t="highway"       v="primary"/>
+			<select value="0.05" t="highway"       v="primary_link"/>
+			<select value="0.10" t="highway"       v="secondary"/>
+			<select value="0.10" t="highway"       v="secondary_link"/>
+			<select value="0.05" t="maxspeed"      v="60"/>
+			<select value="0.05" t="lanes"         v="6"/>
 
 			<!-- Downgrade very poor surfaces and technical ways, as they are exhausting and make the bike dirty.
 				 Streets with tram tracks are a risk for crashing, particularly in winter -->
@@ -1576,8 +1576,8 @@
 			<select value="0.8" t="bicycle"        v="dismount"/>
 
 			<!-- Traffic calming measures, lack of heavy vehicles, and slow speeds are all great signs -->
-			<select value="1.2" t="traffic_calming"/>
-			<select value="1.2" t="lane_markings"  v="no"/>
+			<select value="1.1" t="traffic_calming"/>
+			<select value="1.1" t="lane_markings"  v="no"/>
 			<select value="1.2" t="maxspeed"       v="20"/>
 			<select value="1.2" t="maxspeed"       v="30"/>
 
@@ -1585,10 +1585,10 @@
 				 See also https://wiki.openstreetmap.org/wiki/Key:cycleway -->
 
 			<!-- Sharrows are often great because they tend to be in quiet streets near parks -->
-			<select value="1.2" t="cycleway"       v="shared_lane"/>     <!-- Sharrows -->
-			<select value="1.2" t="cycleway:left"  v="shared_lane"/>
-			<select value="1.2" t="cycleway:right" v="shared_lane"/>
-			<select value="1.2" t="cycleway"       v="shared"/>          <!-- Obsolete tag for sharrows -->
+			<select value="1.1" t="cycleway"       v="shared_lane"/>     <!-- Sharrows -->
+			<select value="1.1" t="cycleway:left"  v="shared_lane"/>
+			<select value="1.1" t="cycleway:right" v="shared_lane"/>
+			<select value="1.1" t="cycleway"       v="shared"/>          <!-- Obsolete tag for sharrows -->
 
 			<!-- Bike lanes, protected or not, typically happen next to busy roads,
 				 which makes them unpleasant and dangerous at intersections. -->
@@ -1618,8 +1618,8 @@
 			<select value="1.1" t="lcn"            v="proposed"/>       <!-- Proposed Local Cycling Network route -->
 
 			<!-- Downgrade medium-high speed roads that don't have protected bike lanes -->
-			<select value="0.3" t="maxspeed"       v="50"/>
-			<select value="0.3" t="lanes"          v="5"/>
+			<select value="0.2" t="maxspeed"       v="50"/>
+			<select value="0.2" t="lanes"          v="5"/>
 			<select value="0.4" t="lanes"          v="4"/>
 			<select value="0.7" t="lanes"          v="3"/>
 
@@ -1648,7 +1648,7 @@
 			<select value="1.0" t="highway"        v="residential"/>    <!-- Our (arbitrary) yardstick -->
 			<select value="0.8" t="highway"        v="unclassified"/>
 			<select value="0.8" t="lanes"          v="2"/>
-			<select value="0.2" t="highway"        v="tertiary"/>
+			<select value="0.6" t="highway"        v="tertiary"/>
 			<select value="0.8" t="service"        v="parking_aisle"/>
 			<select value="0.9" t="smoothness"     v="bad"/>
 			<select value="0.7" t="smoothness"     v="very_bad"/>
@@ -1661,7 +1661,7 @@
 			<select value="0.7" t="footway"        v="crossing"/>
 
 			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
-			<select value="1.2" t="surface"        v="asphalt"/>
+			<select value="1.0" t="surface"        v="asphalt"/>
 
 			<!-- After dealing with asphalt "sidewalks", discourage the algorithm from riding on sidewalks next to busy roads -->
 			<select value="0.3"  t="footway"       v="sidewalk"/>
@@ -1669,9 +1669,9 @@
 			<!-- Significantly upgrade paths and foot paths.
 				 These are sometimes multiuse paths with incorrect labels,
 				 and in any case they tend to be inside nice parks, away from cars -->
-			<select value="1.2" t="highway"        v="path"/>
-			<select value="1.2" t="leisure"        v="track"/>
-			<select value="1.2" t="highway"        v="footway"/>
+			<select value="1.1" t="highway"        v="path"/>
+			<select value="1.1" t="leisure"        v="track"/>
+			<select value="1.1" t="highway"        v="footway"/>
 			<select value="1.0" t="surface"        v="paving_stones"/>
 			<select value="2.0" t="osmand_highway_integrity_brouting" v="0"/>
 			<select value="2.0" t="osmand_highway_integrity_brouting" v="1"/>
