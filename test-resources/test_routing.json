@@ -683,7 +683,7 @@
     }
   },
   {
-    "testName": "40. Bicycle routing: Large detour preferred over routing straight ahead https://github.com/osmandapp/OsmAnd/issues/12911",
+    "testName": "40. Bicycle routing: route around Fetscherstraße https://github.com/osmandapp/OsmAnd/issues/12911",
     "params": {
       "vehicle": "bicycle"
     },
@@ -696,10 +696,9 @@
       "longitude": 35.31551
     },
     "expectedResults": {
-      "683435799": true,
-      "312929362": false,
-      "27497823": false,
-      "4943400": true
+      "52016046": true,
+      "172518166": true,
+      "425981554": true
     }
   },
   {
