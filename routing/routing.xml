@@ -1462,50 +1462,55 @@
 		<way attribute="obstacle_srtm_alt_speed">
 			<!--
 				Values are penalties in seconds per metre of vertical elevation change.
-				For each segment, the signed incline is computed from the height difference over max(horizontal distance, 10 m), capped at 20%, and rounded to 1%, 4%, 7%, 10%, ... .
+				For each segment, the signed incline is computed from the height difference over max(horizontal distance, 10 m), capped at 20%, and quantized to ±1%, ±4%, ±7%, ±10%, ±13%, ±16%, ±19%.
 				Negative :incline means downhill, positive means uphill. The matched penalty is multiplied by the segment's absolute height difference.
 				Rules are evaluated top to bottom; the first matching rule wins (ge value1="X" means incline <= X).
-				A value of -1 makes the segment impassable.
 			-->
 			<if param="height_obstacles">
-				<!-- Too steep downhill to traverse -->
-				<ge value1="-25" value2=":incline">
+				<!-- Downhill slope is too steep for safety -->
+				<ge value1="-19" value2=":incline">
 					<select value="-1"/>
 				</ge>
 
 				<!-- Different grades of downhill -->
-				<ge value1="-15" value2=":incline">
-					<select value="15"/>
+				<ge value1="-16" value2=":incline">
+					<select value="30"/>
+				</ge>
+				<ge value1="-13" value2=":incline">
+					<select value="20"/>
 				</ge>
 				<ge value1="-10" value2=":incline">
 					<select value="10"/>
 				</ge>
-				<ge value1="-5" value2=":incline">
-					<select value="2"/>
+				<ge value1="-7" value2=":incline">
+					<select value="5"/>
 				</ge>
-				<ge value1="-2" value2=":incline">
+				<ge value1="-4" value2=":incline">
 					<select value="1"/>
+				</ge>
+				<ge value1="-1" value2=":incline">
+					<select value="0"/>
 				</ge>
 
 				<!-- Different grades of uphill -->
 				<!-- TBD: relief_smoothness_factor_more_plains / relief_smoothness_factor_hills -->
-				<ge value1="0" value2=":incline">
-					<select value="0"/>
-				</ge>
-				<ge value1="2" value2=":incline">
+				<ge value1="1" value2=":incline">
 					<select value="2"/>
 				</ge>
-				<ge value1="5" value2=":incline">
-					<select value="12"/>
+				<ge value1="4" value2=":incline">
+					<select value="10"/>
+				</ge>
+				<ge value1="7" value2=":incline">
+					<select value="50"/>
 				</ge>
 				<ge value1="10" value2=":incline">
-					<select value="55"/>
+					<select value="70"/>
 				</ge>
-				<ge value1="15" value2=":incline">
+				<ge value1="13" value2=":incline">
 					<select value="100"/>
 				</ge>
-				<ge value1="25" value2=":incline">
-					<select value="100"/>
+				<ge value1="16" value2=":incline">
+					<select value="140"/>
 				</ge>
 
 				<!-- Catch-all for the steepest uphill gradients -->
