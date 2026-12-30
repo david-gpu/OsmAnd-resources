@@ -1339,7 +1339,7 @@
 			<select value="inf" t="highway" v="secondary_link"/>
 			<select value="90" t="highway" v="unclassified"/>
 			<select value="90" t="highway" v="tertiary"/>
-			<select value="60" t="highway" v="tertiary_link"/>
+			<select value="90" t="highway" v="tertiary_link"/>
 			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
 			<select value="5" t="highway" v="living_street"/>
