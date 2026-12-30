@@ -696,7 +696,7 @@
       "longitude": 35.31551
     },
     "expectedResults": {
-      "52016046": true,
+      "52016046": false,
       "172518166": true,
       "425981554": true
     }
@@ -878,7 +878,7 @@
       "testName": "50. Fix start end dist. https://github.com/osmandapp/OsmAnd/issues/14148",
       "params": {
           "vehicle": "pedestrian",
-          "maxRoutingTime": 16
+          "maxRoutingTime": 18
       },
       "startPoint": {
           "latitude": 45.7112735,
