@@ -1419,6 +1419,11 @@
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
 
+			<!-- Costly left turns into two-lane residential roads -->
+			<select value="150" t="highway" v="residential">
+				<if t="lanes" v="2"/>
+			</select>
+
 			<!-- Low-cost turns on low-traffic and non-motorized ways -->
 			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
@@ -1868,8 +1873,8 @@
 			<select value="1.1" t="crossing:signals" v="yes"/>
 
 			<!-- Strongly discourage uncontrolled or unmarked pedestrian crossings -->
-			<select value="0.3" t="crossing"        v="uncontrolled"/>
-			<select value="0.2" t="crossing"        v="unmarked"/>
+			<select value="0.1" t="crossing"        v="uncontrolled"/>
+			<select value="0.05" t="crossing"        v="unmarked"/>
 
 			<!-- Slightly downgrade other pedestrian crossings -->
 			<select value="0.7" t="footway"        v="crossing"/>
