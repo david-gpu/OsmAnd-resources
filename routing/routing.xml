@@ -1862,7 +1862,16 @@
 			<select value="0.3" t="indoor"         v="yes"/>
 			<select value="0.5" t="tunnel"         v="yes"/>
 
-			<!-- Slightly downgrade pedestrian crossings -->
+			<!-- Prefer signalized pedestrian crossings -->
+			<select value="1.1" t="crossing"        v="traffic_signals"/>
+			<select value="1.1" t="crossing"        v="island;traffic_signals"/>
+			<select value="1.1" t="crossing:signals" v="yes"/>
+
+			<!-- Strongly discourage uncontrolled or unmarked pedestrian crossings -->
+			<select value="0.3" t="crossing"        v="uncontrolled"/>
+			<select value="0.2" t="crossing"        v="unmarked"/>
+
+			<!-- Slightly downgrade other pedestrian crossings -->
 			<select value="0.7" t="footway"        v="crossing"/>
 
 			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
