@@ -1686,16 +1686,16 @@
 
 				<!-- Different grades of downhill -->
 				<ge value1="-16" value2=":incline">
-					<select value="30"/>
+					<select value="15"/>
 				</ge>
 				<ge value1="-13" value2=":incline">
-					<select value="20"/>
+					<select value="13"/>
 				</ge>
 				<ge value1="-10" value2=":incline">
 					<select value="10"/>
 				</ge>
 				<ge value1="-7" value2=":incline">
-					<select value="5"/>
+					<select value="2"/>
 				</ge>
 				<ge value1="-4" value2=":incline">
 					<select value="1"/>
@@ -1710,19 +1710,19 @@
 					<select value="2"/>
 				</ge>
 				<ge value1="4" value2=":incline">
-					<select value="10"/>
+					<select value="5"/>
 				</ge>
 				<ge value1="7" value2=":incline">
-					<select value="50"/>
+					<select value="20"/>
 				</ge>
 				<ge value1="10" value2=":incline">
-					<select value="70"/>
+					<select value="60"/>
 				</ge>
 				<ge value1="13" value2=":incline">
 					<select value="100"/>
 				</ge>
 				<ge value1="16" value2=":incline">
-					<select value="140"/>
+					<select value="200"/>
 				</ge>
 
 				<!-- Catch-all for the steepest uphill gradients -->
