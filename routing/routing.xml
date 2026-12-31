@@ -1298,6 +1298,7 @@
 		<parameter id="width" name="Width" description="Minimum bicycle width allowed on the route" type="numeric" values="0,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.5,2" valueDescriptions="-,0.6m,0.7m,0.8m,0.9m,1m,1.1m,1.2m,1.3m,1.5m,2m"/>
 
 		<way attribute="unprotectedLeftTurnCost">
+			<!-- Explicit ban of turns into very busy roads. Technically redundant with the catch-all rule at the end, but we prefer redundancy -->
 			<select value="inf" t="highway" v="motorway"/>
 			<select value="inf" t="highway" v="motorway_link"/>
 			<select value="inf" t="highway" v="trunk"/>
@@ -1305,9 +1306,13 @@
 			<select value="inf" t="highway" v="primary"/>
 			<select value="inf" t="highway" v="primary_link"/>
 			<select value="inf" t="highway" v="secondary"/>
+
+			<!-- Costly turns into moderately busy roads -->
 			<select value="90" t="highway" v="unclassified"/>
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
+
+			<!-- Low-cost turns on low-traffic and non-motorized ways -->
 			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
 			<select value="5" t="highway" v="living_street"/>
@@ -1325,19 +1330,20 @@
 			<select value="0" t="highway" v="elevator"/>
 			<select value="0" t="route" v="ferry"/>
 
-			<!-- Forbid unprotected crossings on multi-lane secondary links -->
+			<!-- Forbid unprotected crossings onto multi-lane secondary links -->
 			<select value="inf" t="lanes" v="2"/>
 			<select value="inf" t="lanes" v="3"/>
 			<select value="inf" t="lanes" v="4"/>
 
-			<!-- Allow unprotected crossings on single-lane secondary links -->
+			<!-- Allow unprotected crossings onto single-lane secondary links. A.k.a. slip lanes -->
 			<select value="90" t="highway" v="secondary_link"/>
 
-			<!-- Forbid all other unprotected movements -->
+			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
 		</way>
 
 		<way attribute="unprotectedStraightCost">
+			<!-- Explicit ban of turns into very busy roads. Technically redundant with the catch-all rule at the end, but we prefer redundancy -->
 			<select value="inf" t="highway" v="motorway"/>
 			<select value="inf" t="highway" v="motorway_link"/>
 			<select value="inf" t="highway" v="trunk"/>
@@ -1345,9 +1351,13 @@
 			<select value="inf" t="highway" v="primary"/>
 			<select value="inf" t="highway" v="primary_link"/>
 			<select value="inf" t="highway" v="secondary"/>
+
+			<!-- Costly turns into moderately busy roads -->
 			<select value="90" t="highway" v="unclassified"/>
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
+
+			<!-- Low-cost turns on low-traffic and non-motorized ways -->
 			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
 			<select value="5" t="highway" v="living_street"/>
@@ -1365,23 +1375,26 @@
 			<select value="0" t="highway" v="elevator"/>
 			<select value="0" t="route" v="ferry"/>
 
-			<!-- Forbid unprotected crossings on multi-lane secondary links -->
+			<!-- Forbid unprotected crossings onto multi-lane secondary links -->
 			<select value="inf" t="lanes" v="2"/>
 			<select value="inf" t="lanes" v="3"/>
 			<select value="inf" t="lanes" v="4"/>
 
-			<!-- Allow unprotected crossings on single-lane secondary links -->
+			<!-- Allow unprotected crossings onto single-lane secondary links. A.k.a. slip lanes -->
 			<select value="90" t="highway" v="secondary_link"/>
 
-			<!-- Forbid all other unprotected movements -->
+			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
 		</way>
 
 		<way attribute="protectedLeftTurnCost">
+			<!-- Explicit ban of turns into very busy roads. Technically redundant with the catch-all rule at the end, but we prefer redundancy -->
 			<select value="inf" t="highway" v="motorway"/>
 			<select value="inf" t="highway" v="motorway_link"/>
 			<select value="inf" t="highway" v="trunk"/>
 			<select value="inf" t="highway" v="trunk_link"/>
+
+			<!-- Costly turns into moderately busy roads -->
 			<select value="90" t="highway" v="primary"/>
 			<select value="90" t="highway" v="primary_link"/>
 			<select value="60" t="highway" v="secondary"/>
@@ -1389,6 +1402,8 @@
 			<select value="90" t="highway" v="unclassified"/>
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
+
+			<!-- Low-cost turns on low-traffic and non-motorized ways -->
 			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
 			<select value="5" t="highway" v="living_street"/>
@@ -1405,6 +1420,8 @@
 			<select value="0" t="highway" v="corridor"/>
 			<select value="0" t="highway" v="elevator"/>
 			<select value="0" t="route" v="ferry"/>
+
+			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
 		</way>
 
@@ -1424,7 +1441,7 @@
 			<select value="0" t="highway" v="path"/>
 			<select value="0" t="highway" v="footway"/>
 
-			<!-- Forbid all other unprotected U-turns -->
+			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
 		</way>
 
@@ -1444,7 +1461,7 @@
 			<select value="0" t="highway" v="path"/>
 			<select value="0" t="highway" v="footway"/>
 
-			<!-- Forbid all other protected U-turns -->
+			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
 		</way>
 
