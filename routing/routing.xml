@@ -1419,13 +1419,10 @@
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
 
-			<!-- Costly left turns into two-lane residential roads -->
-			<select value="150" t="highway" v="residential">
-				<if t="lanes" v="2"/>
-			</select>
+			<!-- Costly turns into residential and busier roads -->
+			<select value="70" t="highway" v="residential"/>
 
 			<!-- Low-cost turns on low-traffic and non-motorized ways -->
-			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
 			<select value="5" t="highway" v="living_street"/>
 			<select value="0" t="highway" v="track"/>
