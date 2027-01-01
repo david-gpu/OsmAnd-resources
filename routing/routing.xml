@@ -227,18 +227,22 @@
 
 		The rules match the road tags using the normal select syntax. The selected table is evaluated
 		against every leg in the sectors involved in the movement, and the movement costs the maximum
-		over those legs. Relative sectors are BACK (incoming), FRONT (straight ahead), INNER (inner
-		turn direction) and OUTER (outer turn direction):
+		over those legs. Relative sectors are BACK (incoming), FRONT (the single selected straight
+		continuation leg), INNER (inner turn direction) and OUTER (outer turn direction):
 
 		- Straight: protected BACK+FRONT+OUTER; unprotected BACK+FRONT+INNER+OUTER
 		- Left: protected BACK+FRONT+INNER; unprotected BACK+FRONT+INNER+OUTER
 		- Right: protected BACK; unprotected BACK+FRONT+INNER
 		- U-turn: protected BACK+FRONT+OUTER; unprotected BACK+FRONT+INNER+OUTER
 
-		All legs in a listed sector participate; multiple legs in one sector are all evaluated. A
-		missing section or no matching leg costs 0. A finite non-negative value is added to the
-		existing sharpTurn/slightTurn/roundaboutTurn penalties. `inf` (or `infinity`) forbids the
-		movement. Negative values are invalid for these attributes.
+		FRONT is selected among connected legs within 30 degrees of straight ahead: if several
+		qualify, a leg whose non-empty name matches the incoming road's name wins, otherwise the leg
+		with the closest bearing wins. Remaining legs within 30 degrees are classified as INNER or
+		OUTER by side, and movement type follows the outgoing leg's sector. All legs in a listed
+		sector participate; multiple legs can share BACK, INNER, or OUTER, while FRONT contains at
+		most one leg. A missing section or no matching leg costs 0. A finite non-negative value is
+		added to the existing sharpTurn/slightTurn/roundaboutTurn penalties. `inf` (or `infinity`)
+		forbids the movement. Negative values are invalid for these attributes.
 
 		E.g.:
 		<way attribute="unprotectedLeftTurnCost">
