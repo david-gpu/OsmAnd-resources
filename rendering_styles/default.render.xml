@@ -6725,7 +6725,7 @@
 			<!-- Bicycle profile priority icons -->
 			<switch baseAppMode="bicycle" iconOrder="80">
 				<switch hideIcons="false">
-					<case minzoom="15" tag="highway" value="traffic_signals" icon="highway_traffic_signals_map" shield="traffic_signals_shield" iconVisibleSize="20" iconOrder="50"/>
+					<case minzoom="15" tag="highway" value="traffic_signals" icon="highway_traffic_signals_map" shield="traffic_signals_shield" iconVisibleSize="22" iconOrder="50"/>
 					<case minzoom="15" tag="highway" value="mini_roundabout" icon="highway_mini_roundabout" shield="miniroundabout_anticlockwise_shield" iconOrder="49">
 						<apply_if additional="lhn=yes" icon="mini_roundabout_lhn" shield="miniroundabout_clockwise_shield"/>
 						<apply_if nightMode="true" shield=""/>
@@ -6816,6 +6816,7 @@
 
 			<!-- Pedestrian profile priority icons -->
 			<switch baseAppMode="pedestrian" hideIcons="false">
+				<case minzoom="15" tag="highway" value="traffic_signals" icon="highway_traffic_signals_map" shield="traffic_signals_shield" iconVisibleSize="22" iconOrder="50"/>
 				<switch minzoom="14" iconVisibleSize="14" iconOrder="69" >
 					<case tag="amenity" value="bus_station"/>
 					<apply_if maxzoom="15" icon="bus_station_small"/>
