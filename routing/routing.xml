@@ -1381,6 +1381,8 @@
 			<select value="0" t="highway" v="track"/>
 			<select value="0" t="highway" v="path"/>
 			<select value="5" t="crossing" v="uncontrolled"/>
+			<select value="5" t="footway" v="crossing"/>
+			<select value="5" t="cycleway" v="crossing"/>
 			<select value="0" t="highway" v="footway"/>
 			<select value="0" t="highway" v="cycleway"/>
 			<select value="0" t="highway" v="pedestrian"/>
@@ -1419,13 +1421,58 @@
 			<select value="90" t="highway" v="unclassified"/>
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
+			<!-- A protected turn off a residential street is surprisingly expensive: signal protection on a
+				residential street usually means the crossing is part of a larger intersection complex with a
+				busier road (e.g. secondary or primary). -->
 			<select value="70" t="highway" v="residential"/>
 
 			<!-- Low-cost turns on low-traffic and non-motorized ways -->
+			<select value="15" t="highway" v="service"/>
+			<select value="5" t="highway" v="living_street"/>
+			<select value="5" t="highway" v="platform"/>
+			<select value="0" t="highway" v="track"/>
+			<select value="0" t="highway" v="path"/>
+			<select value="0" t="highway" v="footway"/>
+			<select value="0" t="highway" v="cycleway"/>
+			<select value="0" t="highway" v="pedestrian"/>
+			<select value="0" t="highway" v="steps"/>
+			<select value="0" t="highway" v="bridleway"/>
+			<select value="0" t="public_transport" v="platform"/>
+			<select value="0" t="railway" v="platform"/>
+			<select value="0" t="highway" v="corridor"/>
+			<select value="0" t="highway" v="elevator"/>
+			<select value="0" t="route" v="ferry"/>
+
+			<!-- Conservative catch-all for safety -->
+			<select value="inf"/>
+		</way>
+
+		<way attribute="unprotectedRightTurnCost">
+			<!-- Explicit ban of turns into very busy roads. Technically redundant with the catch-all rule at the end, but we prefer redundancy -->
+			<select value="inf" t="highway" v="motorway"/>
+			<select value="inf" t="highway" v="motorway_link"/>
+			<select value="inf" t="highway" v="trunk"/>
+			<select value="inf" t="highway" v="trunk_link"/>
+
+			<!-- Costly turns into moderately busy roads -->
+			<select value="30" t="highway" v="primary"/>
+			<select value="30" t="highway" v="primary_link"/>
+
+			<!-- Discourage right turns off crossings and busier roads -->
+			<select value="15" t="highway" v="secondary"/>
+			<select value="15" t="highway" v="secondary_link"/>
+			<select value="5" t="highway" v="tertiary"/>
+			<select value="5" t="highway" v="tertiary_link"/>
+			<select value="5" t="highway" v="unclassified"/>
+
+			<!-- Low-cost turns on low-traffic and non-motorized ways -->
+			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="highway" v="service"/>
 			<select value="5" t="highway" v="living_street"/>
 			<select value="0" t="highway" v="track"/>
 			<select value="0" t="highway" v="path"/>
+			<select value="5" t="footway" v="crossing"/>
+			<select value="5" t="cycleway" v="crossing"/>
 			<select value="0" t="highway" v="footway"/>
 			<select value="0" t="highway" v="cycleway"/>
 			<select value="0" t="highway" v="pedestrian"/>
@@ -1442,38 +1489,89 @@
 			<select value="inf"/>
 		</way>
 
-		<way attribute="unprotectedRightTurnCost">
-			<!-- Slow down right turns off crossings and busier roads -->
-			<select value="5" t="footway" v="crossing"/>
-			<select value="5" t="cycleway" v="crossing"/>
-			<select value="5" t="highway" v="primary"/>
-			<select value="5" t="highway" v="primary_link"/>
-			<select value="15" t="highway" v="secondary"/>
-			<select value="15" t="highway" v="secondary_link"/>
-			<select value="5" t="highway" v="tertiary"/>
-			<select value="5" t="highway" v="tertiary_link"/>
-			<select value="5" t="highway" v="unclassified"/>
-			<select value="0"/>
-		</way>
-
 		<way attribute="protectedRightTurnCost">
-			<!-- Slow down right turns off crossings and busier roads -->
-			<select value="5" t="footway" v="crossing"/>
-			<select value="5" t="cycleway" v="crossing"/>
-			<select value="5" t="highway" v="primary"/>
-			<select value="5" t="highway" v="primary_link"/>
+			<!-- Explicit ban of turns into very busy roads. Technically redundant with the catch-all rule at the end, but we prefer redundancy -->
+			<select value="inf" t="highway" v="motorway"/>
+			<select value="inf" t="highway" v="motorway_link"/>
+			<select value="inf" t="highway" v="trunk"/>
+			<select value="inf" t="highway" v="trunk_link"/>
+
+			<!-- Costly turns into moderately busy roads -->
+			<select value="30" t="highway" v="primary"/>
+			<select value="30" t="highway" v="primary_link"/>
+
+			<!-- Discourage right turns off crossings and busier roads -->
 			<select value="15" t="highway" v="secondary"/>
 			<select value="15" t="highway" v="secondary_link"/>
 			<select value="5" t="highway" v="tertiary"/>
 			<select value="5" t="highway" v="tertiary_link"/>
 			<select value="5" t="highway" v="unclassified"/>
-			<select value="0"/>
+
+			<!-- Low-cost turns on low-traffic and non-motorized ways -->
+			<select value="5" t="highway" v="residential"/>
+			<select value="5" t="footway" v="crossing"/>
+			<select value="5" t="cycleway" v="crossing"/>
+			<select value="15" t="highway" v="service"/>
+			<select value="5" t="highway" v="living_street"/>
+			<select value="5" t="highway" v="platform"/>
+			<select value="0" t="highway" v="track"/>
+			<select value="0" t="highway" v="path"/>
+			<select value="0" t="highway" v="footway"/>
+			<select value="0" t="highway" v="cycleway"/>
+			<select value="0" t="highway" v="pedestrian"/>
+			<select value="0" t="highway" v="steps"/>
+			<select value="0" t="highway" v="bridleway"/>
+			<select value="0" t="public_transport" v="platform"/>
+			<select value="0" t="railway" v="platform"/>
+			<select value="0" t="highway" v="corridor"/>
+			<select value="0" t="highway" v="elevator"/>
+			<select value="0" t="route" v="ferry"/>
+
+			<!-- Conservative catch-all for safety -->
+			<select value="inf"/>
 		</way>
 
 		<way attribute="protectedStraightCost">
-			<!-- Slow down straight through uncontrolled crossings -->
+			<!-- Explicit ban of turns into very busy roads. Technically redundant with the catch-all rule at the end, but we prefer redundancy -->
+			<select value="inf" t="highway" v="motorway"/>
+			<select value="inf" t="highway" v="motorway_link"/>
+			<select value="inf" t="highway" v="trunk"/>
+			<select value="inf" t="highway" v="trunk_link"/>
+
+			<!-- Costly turns into moderately busy roads -->
+			<select value="30" t="highway" v="primary"/>
+			<select value="30" t="highway" v="primary_link"/>
+
+			<!-- Discourage right turns off crossings and busier roads -->
+			<select value="15" t="highway" v="secondary"/>
+			<select value="15" t="highway" v="secondary_link"/>
+			<select value="5" t="highway" v="tertiary"/>
+			<select value="5" t="highway" v="tertiary_link"/>
+			<select value="5" t="highway" v="unclassified"/>
+
+			<!-- Low-cost turns on low-traffic and non-motorized ways -->
+			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="crossing" v="uncontrolled"/>
-			<select value="0"/>
+			<select value="5" t="footway" v="crossing"/>
+			<select value="5" t="cycleway" v="crossing"/>
+			<select value="15" t="highway" v="service"/>
+			<select value="5" t="highway" v="living_street"/>
+			<select value="5" t="highway" v="platform"/>
+			<select value="0" t="highway" v="track"/>
+			<select value="0" t="highway" v="path"/>
+			<select value="0" t="highway" v="footway"/>
+			<select value="0" t="highway" v="cycleway"/>
+			<select value="0" t="highway" v="pedestrian"/>
+			<select value="0" t="highway" v="steps"/>
+			<select value="0" t="highway" v="bridleway"/>
+			<select value="0" t="public_transport" v="platform"/>
+			<select value="0" t="railway" v="platform"/>
+			<select value="0" t="highway" v="corridor"/>
+			<select value="0" t="highway" v="elevator"/>
+			<select value="0" t="route" v="ferry"/>
+
+			<!-- Conservative catch-all for safety -->
+			<select value="inf"/>
 		</way>
 
 		<way attribute="unprotectedUTurnCost">
