@@ -1802,8 +1802,8 @@
 			<select value="12" t="surface" v="sett"/>
 
 			<!-- Slow speeds for narrow ways or ways shared with pedestrians -->
-			<select value="6" t="cycleway" v="crossing"/>
-			<select value="6"  t="footway" v="sidewalk"/>
+			<select value="15" t="cycleway" v="crossing"/>
+			<select value="10" t="footway" v="sidewalk"/>
 			<select value="12" t="footway" v="crossing"/>
 			<select value="6"  t="public_transport" v="platform"/>
 			<select value="10" t="service" v="parking_aisle"/>
@@ -2016,7 +2016,7 @@
 			<select value="1.0" t="surface"        v="asphalt"/>
 
 			<!-- After dealing with asphalt "sidewalks", discourage the algorithm from riding on sidewalks next to busy roads -->
-			<select value="0.3"  t="footway"       v="sidewalk"/>
+			<select value="0.5"  t="footway"       v="sidewalk"/>
 
 			<!-- Significantly upgrade paths and foot paths.
 				 These are sometimes multiuse paths with incorrect labels,
