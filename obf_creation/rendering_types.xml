@@ -2200,6 +2200,11 @@
 		<type tag="crossing" value="unmarked" minzoom="15" additional="true" />
 		<entity_convert pattern="tag_transform" from_tag="crossing:light" from_value="traffic_signals" to_tag1="crossing:light" to_value1="yes"/>
 		<entity_convert pattern="tag_transform" from_tag="crossing:supervision" from_value="automatic" to_tag1="crossing:supervision" to_value1="yes"/>
+		<!-- Add modern crossing tags alongside deprecated ones for routing only -->
+		<entity_convert pattern="tag_transform" from_tag="crossing" from_value="traffic_signals" if_not_tag1="crossing:signals" to_tag1="crossing" to_value1="traffic_signals" to_tag2="crossing:signals" to_value2="yes" map="no" poi="no" routing="yes"/>
+		<entity_convert pattern="tag_transform" from_tag="crossing" from_value="uncontrolled" if_not_tag1="crossing:signals" if_not_tag2="crossing:markings" to_tag1="crossing" to_value1="uncontrolled" to_tag2="crossing:signals" to_value2="no" to_tag3="crossing:markings" to_value3="yes" map="no" poi="no" routing="yes"/>
+		<entity_convert pattern="tag_transform" from_tag="crossing" from_value="unmarked" if_not_tag1="crossing:signals" if_not_tag2="crossing:markings" to_tag1="crossing" to_value1="unmarked" to_tag2="crossing:signals" to_value2="no" to_tag3="crossing:markings" to_value3="no" map="no" poi="no" routing="yes"/>
+		<entity_convert pattern="tag_transform" from_tag="crossing" from_value="island" if_not_tag1="crossing:island" to_tag1="crossing" to_value1="island" to_tag2="crossing:island" to_value2="yes" map="no" poi="no" routing="yes"/>
 
 		<entity_convert pattern="tag_transform" from_tag="capacity:persons" to_tag1="capacity"/>
 
@@ -7614,6 +7619,9 @@
 		<routing_type tag="segregated" mode="amend"/>
 		<routing_type tag="construction" mode="amend"/>
 		<routing_type tag="crossing" mode="amend"/>
+		<routing_type tag="crossing:signals" mode="amend"/>
+		<routing_type tag="crossing:markings" mode="amend"/>
+		<routing_type tag="crossing:island" mode="amend"/>
 		<routing_type tag="direction" mode="amend"/>
 		<routing_type tag="emergency" mode="amend"/>
 		<routing_type tag="emergency:oneway" mode="amend"/>

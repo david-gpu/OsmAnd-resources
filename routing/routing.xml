@@ -1381,6 +1381,9 @@
 			<select value="0" t="highway" v="track"/>
 			<select value="0" t="highway" v="path"/>
 			<select value="5" t="crossing" v="uncontrolled"/>
+			<select value="5" t="crossing:markings">
+				<ifnot t="crossing:markings" v="no"/>
+			</select>
 			<select value="5" t="footway" v="crossing"/>
 			<select value="5" t="cycleway" v="crossing"/>
 			<select value="0" t="highway" v="footway"/>
@@ -1552,6 +1555,9 @@
 			<!-- Low-cost turns on low-traffic and non-motorized ways -->
 			<select value="5" t="highway" v="residential"/>
 			<select value="5" t="crossing" v="uncontrolled"/>
+			<select value="5" t="crossing:markings">
+				<ifnot t="crossing:markings" v="no"/>
+			</select>
 			<select value="5" t="footway" v="crossing"/>
 			<select value="5" t="cycleway" v="crossing"/>
 			<select value="15" t="highway" v="service"/>
@@ -1580,7 +1586,9 @@
 			<select value="inf" t="cycleway" v="crossing"/>
 			<select value="inf" t="highway" v="crossing"/>
 			<select value="inf" t="crossing"/>
-			<select value="inf" t="crossing:signals" v="yes"/>
+			<select value="inf" t="crossing:signals"/>
+			<select value="inf" t="crossing:markings"/>
+			<select value="inf" t="crossing:island"/>
 
 			<!-- Allow unprotected U-turns on safe highways -->
 			<select value="0" t="highway" v="residential"/>
@@ -1600,7 +1608,9 @@
 			<select value="inf" t="cycleway" v="crossing"/>
 			<select value="inf" t="highway" v="crossing"/>
 			<select value="inf" t="crossing"/>
-			<select value="inf" t="crossing:signals" v="yes"/>
+			<select value="inf" t="crossing:signals"/>
+			<select value="inf" t="crossing:markings"/>
+			<select value="inf" t="crossing:island"/>
 
 			<!-- Allow protected U-turns on safe highways -->
 			<select value="0" t="highway" v="residential"/>
@@ -2043,8 +2053,11 @@
 
 			<select value="15" t="highway"  v="traffic_signals"/>
 			<select value="15" t="crossing" v="traffic_signals"/>
+			<select value="15" t="crossing:signals" v="yes"/>
 			<select value="5" t="crossing"  v="unmarked"/>
+			<select value="5" t="crossing:markings" v="no"/>
 			<select value="5"  t="crossing" v="uncontrolled"/>
+			<select value="5" t="crossing:markings"/>
 
 			<select value="5" t="highway" v="stop"/>
 			<select value="5"  t="highway" v="give_way"/>
@@ -2107,6 +2120,7 @@
 
 			<select value="0" t="crossing" v="traffic_signals"/>
 			<select value="0" t="crossing" v="island;traffic_signals"/>
+			<select value="0" t="crossing:signals" v="yes"/>
 			<select value="0" t="highway" v="traffic_signals"/>
 			<select value="30" t="direction" v="forward"/>     <!-- Typically used with highway="stop" -->
 			<select value="30" t="direction" v="backward"/>    <!-- Typically used with highway="stop" -->
@@ -2462,9 +2476,13 @@
 
 		<point attribute="obstacle_time">
 			<select value="5" t="highway" v="traffic_signals"/>
-			<select value="10" t="crossing" v="unmarked"/>
-			<select value="5"  t="crossing" v="uncontrolled"/>
+			<!-- Signalized crossings can also have crossing:markings=*; signal rules must precede marking rules -->
 			<select value="30" t="crossing" v="traffic_signals"/>
+			<select value="30" t="crossing:signals" v="yes"/>
+			<select value="10" t="crossing" v="unmarked"/>
+			<select value="10" t="crossing:markings" v="no"/>
+			<select value="5"  t="crossing" v="uncontrolled"/>
+			<select value="5" t="crossing:markings"/>
 			<select value="5" t="highway" v="crossing"/>
 			<select value="5" t="ford" />
 			<select value="5" t="railway" v="crossing" />
