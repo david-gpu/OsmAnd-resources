@@ -1326,6 +1326,8 @@
 			<select value="5" t="highway" v="living_street"/>
 			<select value="0" t="highway" v="track"/>
 			<select value="0" t="highway" v="path"/>
+			<select value="8" t="footway" v="crossing"/>
+			<select value="8" t="cycleway" v="crossing"/>
 			<select value="0" t="highway" v="footway"/>
 			<select value="0" t="highway" v="cycleway"/>
 			<select value="0" t="highway" v="pedestrian"/>
@@ -1338,13 +1340,12 @@
 			<select value="0" t="highway" v="elevator"/>
 			<select value="0" t="route" v="ferry"/>
 
-			<!-- Forbid unprotected crossings onto multi-lane secondary links -->
-			<select value="inf" t="lanes" v="2"/>
-			<select value="inf" t="lanes" v="3"/>
-			<select value="inf" t="lanes" v="4"/>
-
-			<!-- Allow unprotected crossings onto single-lane secondary links. A.k.a. slip lanes -->
-			<select value="90" t="highway" v="secondary_link"/>
+			<!-- Allow unprotected crossings onto secondary links unless multi-lane -->
+			<select value="90" t="highway" v="secondary_link">
+				<ifnot t="lanes" v="2"/>
+				<ifnot t="lanes" v="3"/>
+				<ifnot t="lanes" v="4"/>
+			</select>
 
 			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
@@ -1391,13 +1392,12 @@
 			<select value="0" t="highway" v="elevator"/>
 			<select value="0" t="route" v="ferry"/>
 
-			<!-- Forbid unprotected crossings onto multi-lane secondary links -->
-			<select value="inf" t="lanes" v="2"/>
-			<select value="inf" t="lanes" v="3"/>
-			<select value="inf" t="lanes" v="4"/>
-
-			<!-- Allow unprotected crossings onto single-lane secondary links. A.k.a. slip lanes -->
-			<select value="90" t="highway" v="secondary_link"/>
+			<!-- Allow unprotected crossings onto secondary links unless multi-lane -->
+			<select value="90" t="highway" v="secondary_link">
+				<ifnot t="lanes" v="2"/>
+				<ifnot t="lanes" v="3"/>
+				<ifnot t="lanes" v="4"/>
+			</select>
 
 			<!-- Conservative catch-all for safety -->
 			<select value="inf"/>
@@ -1413,8 +1413,8 @@
 			<!-- Costly turns into moderately busy roads -->
 			<select value="90" t="highway" v="primary"/>
 			<select value="90" t="highway" v="primary_link"/>
-			<select value="60" t="highway" v="secondary"/>
-			<select value="60" t="highway" v="secondary_link"/>
+			<select value="90" t="highway" v="secondary"/>
+			<select value="90" t="highway" v="secondary_link"/>
 			<select value="90" t="highway" v="unclassified"/>
 			<select value="90" t="highway" v="tertiary"/>
 			<select value="90" t="highway" v="tertiary_link"/>
@@ -1862,16 +1862,7 @@
 			<select value="0.3" t="indoor"         v="yes"/>
 			<select value="0.5" t="tunnel"         v="yes"/>
 
-			<!-- Prefer signalized pedestrian crossings -->
-			<select value="1.1" t="crossing"        v="traffic_signals"/>
-			<select value="1.1" t="crossing"        v="island;traffic_signals"/>
-			<select value="1.1" t="crossing:signals" v="yes"/>
-
-			<!-- Strongly discourage uncontrolled or unmarked pedestrian crossings -->
-			<select value="0.1" t="crossing"        v="uncontrolled"/>
-			<select value="0.05" t="crossing"        v="unmarked"/>
-
-			<!-- Slightly downgrade other pedestrian crossings -->
+			<!-- Slightly downgrade pedestrian crossings -->
 			<select value="0.7" t="footway"        v="crossing"/>
 
 			<!-- When a way is tagged as asphalt, it is a good to ride on and not really a sidewalk -->
