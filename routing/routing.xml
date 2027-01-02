@@ -1800,19 +1800,19 @@
 			<select value="10" t="surface" v="metal"/>
 			<select value="10" t="surface" v="wood"/>
 			<select value="12" t="surface" v="sett"/>
+			<select value="10" t="surface" v="paving_stones"/>
 
 			<!-- Slow speeds for narrow ways or ways shared with pedestrians -->
 			<select value="15" t="cycleway" v="crossing"/>
 			<select value="10" t="footway" v="sidewalk"/>
 			<select value="12" t="footway" v="crossing"/>
 			<select value="6"  t="public_transport" v="platform"/>
-			<select value="10" t="service" v="parking_aisle"/>
+			<select value="15" t="service" v="parking_aisle"/>
 			<select value="10" t="highway" v="unclassified"/>
 			<select value="10" t="highway" v="pedestrian"/>
 			<select value="10" t="highway" v="living_street"/>
 			<select value="12" t="highway" v="footway"/>
 			<select value="12" t="man_made" v="pier"/>
-			<select value="15" t="highway" v="service"/>
 
 			<!-- Default speed for a wide paved road or cycleway -->
 			<select value="20"/>
@@ -1996,7 +1996,7 @@
 
 			<!-- We set residential streets as 1.0 to act as a yardstick -->
 			<select value="1.2" t="motor_vehicle"  v="destination"/>    <!-- Streets where through traffic is disallowed are nice -->
-			<select value="0.8" t="highway"        v="service"/>
+			<select value="0.9" t="highway"        v="service"/>
 			<select value="1.0" t="highway"        v="residential"/>    <!-- Our (arbitrary) yardstick -->
 			<select value="0.8" t="highway"        v="unclassified"/>
 			<select value="0.8" t="lanes"          v="2"/>
@@ -2024,7 +2024,7 @@
 			<select value="1.1" t="highway"        v="path"/>
 			<select value="1.1" t="leisure"        v="track"/>
 			<select value="1.1" t="highway"        v="footway"/>
-			<select value="1.0" t="surface"        v="paving_stones"/>
+			<select value="0.8" t="surface"        v="paving_stones"/>
 			<select value="2.0" t="osmand_highway_integrity_brouting" v="0"/>
 			<select value="2.0" t="osmand_highway_integrity_brouting" v="1"/>
 
